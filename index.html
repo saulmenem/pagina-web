@@ -3,231 +3,682 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diagnóstico de crecimiento de planta — Menber Arquitectos</title>
-<meta name="description" content="Resolvé los problemas de layout de tu planta, planificá el crecimiento por etapas y evitá gastar en obra que haya que rehacer.">
+<title>Diagnóstico de crecimiento de plantas farmacéuticas | Menber Arquitectos</title>
+<meta name="description" content="Diagnóstico arquitectónico para ampliar o reorganizar plantas farmacéuticas: análisis de layout y circulaciones, alternativas de crecimiento y plan por etapas antes de invertir en obra.">
+<meta name="theme-color" content="#0B2340">
+<!-- URL canónica: completar cuando el sitio tenga dominio definitivo -->
+<!-- <link rel="canonical" href="https://DOMINIO/"> -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Tu planta farmacéutica puede crecer sin improvisar | Menber Arquitectos">
+<meta property="og:description" content="Diagnóstico de layout, circulaciones y alternativas de crecimiento para plantas farmacéuticas, antes de invertir en obra.">
+<meta property="og:image" content="assets/despues.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/poster-hero.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Menber Arquitectos",
+  "description": "Diagnóstico arquitectónico de crecimiento y reorganización de plantas farmacéuticas.",
+  "telephone": "+54 380 437-6661",
+  "areaServed": "AR",
+  "address": { "@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR" },
+  "founder": { "@type": "Person", "name": "Saúl Menem", "jobTitle": "Arquitecto" }
+}
+</script>
 <style>
-body{margin:0;background:#F3F6FA}
-a{color:#0B2340}a:hover{color:#071629}
-summary{cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-input,select,textarea,button{font:inherit}
+:root{
+  --navy:#0B2340; --navy-2:#12305A; --line-dark:#234775;
+  --blue:#2F6FED; --blue-hover:#1E5BD8; --blue-light:#8FB4F5;
+  --ink:#0B1B2E; --muted:#4A5B70; --soft:#C9D6E8;
+  --bg:#F3F6FA; --white:#FFFFFF; --border:#DCE4EE; --tint:#EEF3FB;
+  --red:#D93A3A; --green:#1F9D55;
+  --r-lg:24px; --r-md:18px; --r-sm:12px;
+  --ease:cubic-bezier(.2,.7,.2,1); --t-fast:160ms; --t-med:280ms; --t-slow:600ms;
+  --wrap:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-0.02em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--blue-light);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--white);color:var(--ink);padding:10px 14px;border-radius:8px;z-index:10}
+.skip:focus{left:12px}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--blue);color:var(--white);padding:6px 6px 6px 24px}
+.btn-primary:hover{background:var(--blue-hover)}
+.btn-primary .arrow{width:38px;height:38px;border-radius:999px;background:var(--white);color:var(--blue);display:inline-flex;align-items:center;justify-content:center;transition:transform var(--t-med) var(--ease)}
+.btn-primary:hover .arrow{transform:translateX(3px)}
+.btn-ghost{padding:10px 22px;color:var(--white);border-color:var(--line-dark)}
+.btn-ghost:hover{border-color:var(--blue-light)}
+.btn-outline{padding:10px 22px;color:var(--ink);border-color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--white)}
+
+/* encabezados de sección */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--blue)}
+.section{padding-top:104px}
+.section-head{display:flex;flex-direction:column;gap:14px;max-width:760px;margin-bottom:40px}
+.section-head h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+.section-head p{color:var(--muted);font-size:17px}
+
+/* barra superior y navegación */
+.topbar{background:var(--blue);color:var(--white);font-size:13px;font-weight:500}
+.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:8px;padding-bottom:8px}
+.topbar a{color:var(--white);font-weight:700;text-decoration:none}
+.hero{background:var(--navy);color:var(--white)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-dark)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-weight:800;font-size:19px}
+.nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
+.nav-links a{color:#E4ECF6;text-decoration:none;font-size:14px;font-weight:500;padding:6px 0;transition:color var(--t-fast) var(--ease)}
+.nav-links a:hover{color:var(--blue-light)}
+.nav-links .btn{color:var(--white);padding:4px 4px 4px 18px;min-height:44px;font-size:14px}
+.nav-links .btn .arrow{width:34px;height:34px}
+
+/* hero */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:64px 0 88px}
+.hero-copy{display:flex;flex-direction:column;gap:24px}
+.hero h1{font-size:clamp(36px,4.6vw,60px);font-weight:800;line-height:1.04;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--blue-light)}
+.hero-sub{color:var(--soft);font-size:18px;max-width:540px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;padding:20px 0 0;margin:4px 0 0;border-top:1px solid var(--line-dark);list-style:none}
+.trust li{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:14px}
+.trust svg{flex:none}
+.hero-media{position:relative;border-radius:28px;overflow:hidden;background:#F6F5F8;border:1px solid var(--line-dark);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);aspect-ratio:16/9}
+.hero-media video,.hero-media img{width:100%;height:100%!important;object-fit:contain;background:#F6F5F8}
+.media-tag{position:absolute;left:14px;bottom:14px;background:rgba(11,35,64,.86);color:var(--white);font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px}
+
+/* beneficios */
+.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;display:flex;flex-direction:column;gap:14px;height:100%;transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease),border-color var(--t-med) var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(11,35,64,.35);border-color:#C3CFDE}
+.card .num{font-size:14px;font-weight:800;color:var(--blue);letter-spacing:.04em}
+.card .icon{width:52px;height:52px;border-radius:14px;background:var(--tint);display:flex;align-items:center;justify-content:center;transition:transform var(--t-med) var(--ease)}
+.card:hover .icon{transform:rotate(-4deg) scale(1.05)}
+.card h3{font-size:21px;font-weight:700}
+.card p{color:var(--muted);font-size:16px}
+.card.dark{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.card.dark p{color:var(--soft)}
+.card.dark .icon{background:var(--navy-2)}
+.card.dark .num{color:var(--blue-light)}
+
+/* antes / después */
+.compare{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center}
+.tabs{display:inline-flex;background:var(--bg);border-radius:999px;padding:5px;gap:4px;margin-bottom:16px}
+.tab{border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;color:var(--muted);padding:10px 22px;min-height:44px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.tab .dot{width:10px;height:10px;border-radius:999px}
+.tab[aria-selected="true"]{background:var(--white);color:var(--ink);box-shadow:0 2px 8px rgba(11,35,64,.12)}
+.stage{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:#F6F5F8}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity var(--t-slow) var(--ease)}
+.stage img[hidden]{display:block;opacity:0;pointer-events:none}
+.stage .badge{position:absolute;left:14px;top:14px;z-index:2;font-size:13px;font-weight:700;color:var(--white);padding:6px 12px;border-radius:999px}
+.compare-copy{display:flex;flex-direction:column;gap:16px}
+.compare-copy h3{font-size:22px}
+.compare-copy .state{display:flex;gap:12px;align-items:flex-start}
+.compare-copy .state .bar{flex:none;width:6px;align-self:stretch;border-radius:6px}
+.compare-copy .state p{color:var(--muted)}
+.compare-copy .state strong{display:block;color:var(--ink)}
+.note{font-size:14px;color:var(--muted)}
+
+/* profesional */
+.pro{background:var(--white);margin-top:104px;padding:96px 0}
+.pro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.pro-visual{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);background:#F6F5F8}
+.pro-visual img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.pro-visual figcaption{position:absolute;left:14px;bottom:14px;background:rgba(11,35,64,.86);color:var(--white);font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px}
+.pro-copy{display:flex;flex-direction:column;gap:20px}
+.pro-copy h2{font-size:clamp(28px,3.2vw,40px);font-weight:800}
+.pro-copy > p{color:var(--muted);font-size:17px}
+.cred{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.cred div{background:var(--bg);border-radius:var(--r-sm);padding:16px 18px}
+.cred dt{font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.cred dd{margin:0;font-size:15px;color:var(--ink)}
+.disclaimer{font-size:13px;color:var(--muted)}
+.pro-cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+
+/* entregables */
+.deliv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.deliv .card{padding:28px}
+.deliv .card h3{font-size:19px}
+.complement{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--white);border:1px dashed #C3CFDE;border-radius:var(--r-md);padding:18px 22px;color:var(--muted);font-size:15px}
+.complement strong{color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--tint);color:var(--navy);font-weight:600;font-size:14px;border-radius:999px;padding:6px 14px}
+
+/* proceso */
+.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
+.timeline::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:2px;background:linear-gradient(90deg,var(--blue),var(--blue-light))}
+.step{position:relative;display:flex;flex-direction:column;gap:10px}
+.step .n{width:48px;height:48px;border-radius:999px;background:var(--blue);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;box-shadow:0 0 0 6px var(--bg)}
+.step h3{font-size:18px;margin-top:8px}
+.step p{color:var(--muted);font-size:15px}
+.step .res{font-size:14px;color:var(--ink);background:var(--white);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px}
+.step .res b{color:var(--blue)}
+.plazo{margin-top:28px;font-size:15px;color:var(--muted);background:var(--white);border-left:4px solid var(--blue);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 18px}
+
+/* precios */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;display:flex;flex-direction:column;gap:18px}
+.plan h3{font-size:22px}
+.plan .for{color:var(--muted);font-size:15px;min-height:48px}
+.price{display:flex;flex-direction:column;gap:2px}
+.price .from{font-size:13px;font-weight:600;color:var(--muted)}
+.price .amount{font-size:36px;font-weight:800;letter-spacing:-0.02em;line-height:1.1}
+.price .tax{font-size:14px;color:var(--muted)}
+.time{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;background:var(--tint);color:var(--navy);border-radius:999px;padding:6px 12px}
+.plan ul{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px;font-size:15px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex:none;margin-top:3px}
+.plan .btn{margin-top:auto;width:100%}
+.plan.featured{background:var(--navy);border-color:var(--navy);color:var(--white);box-shadow:0 30px 60px -30px rgba(11,35,64,.6);position:relative}
+.plan.featured .for,.plan.featured .price .from,.plan.featured .price .tax{color:var(--soft)}
+.plan.featured ul{border-color:var(--line-dark)}
+.plan.featured .time{background:var(--navy-2);color:var(--white)}
+.plan.featured .tag{position:absolute;top:-14px;left:32px;background:var(--blue);color:var(--white);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 14px}
+.plan.featured .btn-primary{width:100%;justify-content:space-between}
+.table-card{margin-top:24px;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px}
+.table-card h3{font-size:22px;margin-bottom:6px}
+.table-card > p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:var(--r-sm)}
+table{width:100%;min-width:620px;border-collapse:collapse;font-size:16px}
+th,td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--border)}
+thead th{background:var(--bg);font-size:14px;font-weight:700;color:var(--ink)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:600;position:sticky;left:0;background:var(--white)}
+thead th:first-child{position:sticky;left:0}
+.col-featured{background:var(--tint);font-weight:700}
+thead .col-featured{background:#DCE8FC}
+.conditions{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--muted)}
+.conditions li{display:flex;gap:10px}
+.conditions li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--blue);margin-top:10px}
+.scroll-hint{display:none;font-size:13px;color:var(--muted);margin-top:8px}
+
+/* faq */
+.faq{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq details{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);transition:border-color var(--t-fast) var(--ease)}
+.faq details[open]{border-color:#C3CFDE}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:700;font-size:17px;min-height:64px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .plus{flex:none;width:32px;height:32px;border-radius:999px;background:var(--tint);position:relative;transition:transform var(--t-med) var(--ease),background var(--t-fast) var(--ease)}
+.faq summary .plus::before,.faq summary .plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--blue);transform:translate(-50%,-50%)}
+.faq summary .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] .plus{transform:rotate(45deg);background:var(--blue)}
+.faq details[open] .plus::before,.faq details[open] .plus::after{background:var(--white)}
+.faq .answer{padding:0 24px 22px;color:var(--muted);font-size:16px}
+.faq details[open] .answer{animation:fadeDown var(--t-med) var(--ease)}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* contacto */
+.contact{margin-top:104px;padding:0 24px}
+.contact-box{max-width:var(--wrap);margin:0 auto;background:var(--navy);color:var(--white);border-radius:32px;padding:56px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+.contact-copy{display:flex;flex-direction:column;gap:18px}
+.contact-copy h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;text-transform:uppercase;line-height:1.05}
+.contact-copy h2 em{font-style:normal;color:var(--blue-light)}
+.contact-copy p{color:var(--soft);font-size:17px}
+.privacy{display:flex;gap:10px;font-size:14px;color:var(--soft);border-top:1px solid var(--line-dark);padding-top:16px;margin-top:6px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:600;color:#E4ECF6}
+label .opt{font-weight:400;color:var(--soft)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--white);background:var(--navy-2);border:1px solid var(--line-dark);border-radius:var(--r-sm);padding:13px 14px;min-height:48px;width:100%;transition:border-color var(--t-fast) var(--ease)}
+input::placeholder,textarea::placeholder{color:#8EA3C0}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-light);outline:none;box-shadow:0 0 0 3px rgba(143,180,245,.35)}
+textarea{resize:vertical;min-height:110px}
+.field.invalid input,.field.invalid textarea{border-color:#FF8A8A}
+.err{font-size:13px;color:#FFB3B3;min-height:0}
+.more{grid-column:1/-1;border:1px solid var(--line-dark);border-radius:var(--r-md);padding:4px 16px}
+.more summary{cursor:pointer;list-style:none;font-weight:600;font-size:15px;color:#E4ECF6;padding:12px 0;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-size:20px;color:var(--blue-light);transition:transform var(--t-med) var(--ease)}
+.more[open] summary::after{transform:rotate(45deg)}
+.more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:4px 0 16px}
+form .btn-primary{grid-column:1/-1;justify-content:space-between;font-size:16px;min-height:56px}
+.status{grid-column:1/-1;font-size:15px;color:var(--soft)}
+.status.ok{color:#A8E6BF}
+
+/* footer */
+footer{padding:56px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px}
+footer a{font-weight:600;text-decoration:none;color:var(--ink)}
+
+/* aparición al hacer scroll */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1100px){
+  .deliv{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:960px){
+  .hero-grid,.compare,.pro-grid,.contact-box{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{gap:36px;padding:44px 0 64px}
+  .cards-3,.plans{grid-template-columns:minmax(0,1fr)}
+  .plan .for{min-height:0}
+  .plan.featured{order:-1}
+  .timeline{grid-template-columns:minmax(0,1fr);gap:28px}
+  .timeline::before{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto;background:linear-gradient(180deg,var(--blue),var(--blue-light))}
+  .step{padding-left:68px}
+  .step .n{position:absolute;left:0;top:0}
+  .step h3{margin-top:10px}
+  .contact-box{padding:36px 24px;border-radius:24px}
+  .scroll-hint{display:block}
+}
+@media (max-width:640px){
+  .section{padding-top:80px}
+  .pro{margin-top:80px;padding:72px 0}
+  .contact{margin-top:80px;padding:0 12px}
+  .nav-links a:not(.btn){display:none}
+  .hero h1{font-size:clamp(32px,9vw,40px)}
+  .hero-sub{font-size:16px}
+  .hero-ctas .btn{width:100%;justify-content:space-between}
+  .hero-ctas .btn-ghost{justify-content:center}
+  .deliv,.cred,.more-grid{grid-template-columns:minmax(0,1fr)}
+  form{grid-template-columns:minmax(0,1fr)}
+  .card,.plan,.table-card,.compare{padding:22px}
+  .tabs{display:flex}
+  .tab{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:0ms!important;animation-duration:0ms!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
-<style>html{scroll-behavior:smooth}</style>
 </head>
-<body>
-<div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0B1B2E; background: #F3F6FA">
+<body class="no-js">
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<div style="background: #2F6FED; padding: 8px 24px">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 500; color: #FFFFFF">
-<span>Arquitectura para plantas farmacéuticas, cosméticas, domisanitarias y veterinarias</span>
-<span>WhatsApp +54 380 437-6661</span>
-</div>
+<div class="topbar">
+  <div class="wrap">
+    <span>Arquitectura para la planificación y crecimiento de plantas farmacéuticas</span>
+    <a href="https://wa.me/5493804376661" target="_blank" rel="noopener" data-track="whatsapp_click" data-track-label="topbar">WhatsApp +54 380 437-6661</a>
+  </div>
 </div>
 
-<header style="background: #0B2340; padding: 0 24px">
-<nav aria-label="Principal" style="max-width: 1200px; margin: 0 auto; padding: 20px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #234775">
-<a href="#inicio" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 20px">
-<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2F6FED"></circle><path d="M7 16V8l5 5 5-5v8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-Menber Arquitectos
-</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
-<a href="#enfoque" style="color: #8FB4F5; text-decoration: none; font-size: 14px; font-weight: 600">Enfoque</a>
-<a href="#servicio" style="color: #E4ECF6; text-decoration: none; font-size: 14px; font-weight: 500">Servicio</a>
-<a href="#niveles" style="color: #E4ECF6; text-decoration: none; font-size: 14px; font-weight: 500">Niveles</a>
-<a href="#preguntas" style="color: #E4ECF6; text-decoration: none; font-size: 14px; font-weight: 500">Preguntas</a>
-<a href="#contacto" style="display: inline-flex; align-items: center; gap: 10px; background: #0B1B2E; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; border: 2px solid #2F6FED; border-radius: 999px; padding: 6px 6px 6px 18px">Agendar llamada<span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 999px; background: #2F6FED; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 800">»</span></a>
-</div>
-</nav>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="#inicio">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2F6FED"/><path d="M7 16V8l5 5 5-5v8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Menber Arquitectos
+      </a>
+      <div class="nav-links">
+        <a href="#antes-despues">Antes y después</a>
+        <a href="#entregables">Entregables</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#precios">Precios</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="btn btn-primary" href="#contacto" data-track="cta_primary_click" data-track-label="nav">Agendar diagnóstico<span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </nav>
 
-<section id="inicio" style="max-width: 1200px; margin: 0 auto; padding: 56px 0 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: #12305A; color: #E4ECF6; font-size: 13px; font-weight: 500; border-radius: 999px; padding: 7px 14px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #2F6FED"></span>Diagnóstico de crecimiento de planta</span>
-<h1 style="margin: 0; color: #FFFFFF; font-weight: 800; font-size: clamp(40px, 5vw, 62px); line-height: 1.03; letter-spacing: -0.02em; text-transform: uppercase">Resolvé, planificá y <span style="color: #8FB4F5">ahorrá</span> en tu planta</h1>
-<p style="margin: 0; color: #C9D6E8; font-size: 18px; line-height: 1.6; max-width: 520px">Detectamos qué está fallando en tu layout, armamos el plan para crecer por etapas y evitamos que inviertas en obra que después haya que rehacer.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding-top: 4px">
-<a href="#contacto" style="display: inline-flex; align-items: center; gap: 12px; background: #FFFFFF; color: #0B1B2E; text-decoration: none; font-size: 15px; font-weight: 700; border: 2px solid #2F6FED; border-radius: 999px; padding: 7px 7px 7px 22px">Agendar llamada de 20 min<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 999px; background: #2F6FED; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 800">»</span></a>
-<a href="https://wa.me/5493804376661" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
-<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 999px; background: #2F6FED; display: inline-flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg></span>
-<span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #C9D6E8">WhatsApp</span><span style="font-size: 16px; font-weight: 700">+54 380 437-6661</span></span>
-</a>
-</div>
-</div>
-<div style="flex: 1 1 520px; min-width: 0">
-<div style="border-radius: 28px; overflow: hidden; background: #F6F5F8; border: 6px solid #12305A">
-<video src="planta_farma_loop.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Animación de una planta farmacéutica: salas de producción, recorridos y pasillo de circulación" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover"></video>
-</div>
-</div>
-</section>
+    <section id="inicio" class="hero-grid" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <h1 id="titulo">Tu planta farmacéutica puede <em>crecer sin improvisar.</em></h1>
+        <p class="hero-sub">Diagnosticamos tu distribución actual, analizamos circulaciones y procesos, y desarrollamos alternativas de layout para que decidas cómo ampliar o reorganizar tu planta antes de invertir en obra.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contacto" data-track="cta_primary_click" data-track-label="hero">Agendar diagnóstico inicial<span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#proceso">Ver cómo trabajamos</a>
+        </div>
+        <ul class="trust" aria-label="Características del servicio">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Diagnóstico en 2–3 semanas</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Metodología BIM</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="2" aria-hidden="true"><path d="M4 18h6V8h10"/><path d="M17 5l3 3-3 3"/></svg>Layout y circulaciones</li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/poster-hero.jpg" width="1280" height="720" aria-label="Animación axonométrica: una planta farmacéutica se construye, se organiza en salas y se desarma en loop">
+          <source src="assets/planta.webm" type="video/webm">
+          <source src="assets/planta.mp4" type="video/mp4">
+        </video>
+        <span class="media-tag">Animación conceptual</span>
+      </div>
+    </section>
+  </div>
 </header>
 
-<section id="enfoque" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
-<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 13px; font-weight: 600">✳ Nuestro enfoque</span>
-<h2 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.02em">Tres resultados que pagan el diagnóstico</h2>
-</div>
-<p style="flex: 0 1 400px; margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.6">Antes de licitar, comprar un galpón o mover una sala, sabés qué hacer, en qué orden y cuánto vas a necesitar.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-<div style="background: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 260px">
-<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" fill="none" stroke="#0B2340" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Resolver el problema</h3>
-<p style="margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.6">Flujos cruzados, salas que no cumplen, observaciones de inspección: cada problema con su solución concreta y su prioridad.</p>
-<a href="#servicio" style="margin-top: auto; align-self: flex-start; font-size: 13px; font-weight: 600; text-decoration: none; background: #F3F6FA; border-radius: 999px; padding: 8px 14px">Ver entregables »</a>
-</div>
-<div style="background: #2F6FED; color: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 260px">
-<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 17V11M11 17V7M16 17v-4M20 4l-6 6-3-3-6 6"></path></svg>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Planificar el crecimiento</h3>
-<p style="margin: 0; color: #E3ECFD; font-size: 15px; line-height: 1.6">Un layout pensado para los próximos cinco años, dividido en etapas que se ejecutan sin parar la producción.</p>
-<a href="#como" style="margin-top: auto; align-self: flex-start; font-size: 13px; font-weight: 600; text-decoration: none; color: #0B1B2E; background: #FFFFFF; border-radius: 999px; padding: 8px 14px">Cómo funciona »</a>
-</div>
-<div style="background: #0B2340; color: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 260px">
-<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" fill="none" stroke="#8FB4F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"></path></svg>
-<h3 style="margin: 0; font-size: 20px; font-weight: 700">Ahorrar en obra</h3>
-<p style="margin: 0; color: #C9D6E8; font-size: 15px; line-height: 1.6">Evitás obra que hay que rehacer, m² que no necesitás y compras de terreno o galpón que no sirven para tu planta.</p>
-<a href="#niveles" style="margin-top: auto; align-self: flex-start; font-size: 13px; font-weight: 600; text-decoration: none; color: #FFFFFF; background: #2F6FED; border-radius: 999px; padding: 8px 14px">Ver niveles »</a>
-</div>
-</div>
-</section>
+<main id="contenido">
 
-<section style="background: #FFFFFF; margin-top: 96px; padding: 96px 24px">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 440px; min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
-<div style="grid-column: 1 / -1; border-radius: 20px; overflow: hidden"><img src="poster.jpg" alt="Vista de la animación: vestuario, granulación, compresión y recubrimiento" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></div>
-<div style="grid-column: span 2; background: #2F6FED; color: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; min-height: 150px">
-<span style="font-size: 36px; font-weight: 800">6</span>
-<span style="font-size: 14px; font-weight: 600">entregables por diagnóstico</span>
-</div>
-<div style="grid-column: span 3; border-radius: 20px; background: #E3EAF3; border: 1px dashed #9EB0C7; display: flex; align-items: center; justify-content: center; color: #4A5B70; font-size: 14px; min-height: 150px; padding: 16px; text-align: center"><span style="display: flex; flex-direction: column; gap: 4px"><strong style="color: #0B1B2E; font-size: 16px">Normativa aplicada</strong><span>ANMAT · SENASA · ISO 14644</span></span></div>
-</div>
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<span style="align-self: flex-start; font-size: 13px; font-weight: 600; background: #F3F6FA; border-radius: 999px; padding: 6px 12px">✳ Quién lo hace</span>
-<h2 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.02em">Un arquitecto que entiende tu planta y tu presupuesto</h2>
-<p style="margin: 0; color: #4A5B70; font-size: 16px; line-height: 1.6">Arquitecto (FADU, UBA) con posgrado en BIM y experiencia en arquitectura farmacéutica y hospitalaria. Traduzco la normativa de ANMAT y SENASA en decisiones concretas de layout, etapas e inversión.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
-<a href="#contacto" style="display: inline-flex; align-items: center; gap: 12px; color: #0B1B2E; text-decoration: none; font-size: 14px; font-weight: 700; border: 2px solid #2F6FED; border-radius: 999px; padding: 6px 6px 6px 18px">Hablemos<span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 999px; background: #2F6FED; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 800">»</span></a>
-<span style="display: flex; flex-direction: column"><span style="font-weight: 700">Arq. Saúl Menem</span><span style="font-size: 13px; color: #4A5B70">Matrículas CAPBA y CPAU</span></span>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; padding-top: 8px">
-<div style="background: #F3F6FA; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 32px; font-weight: 800">2–3 <span style="font-size: 16px; font-weight: 600">semanas</span></span>
-<span style="font-size: 14px; color: #4A5B70">Plazo del diagnóstico, a precio fijo</span>
-</div>
-<div style="background: #F3F6FA; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-weight: 700">Especialidades</span>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<span style="font-size: 11px; font-weight: 600; border: 1px solid #C3CFDE; border-radius: 999px; padding: 4px 9px">ANMAT</span>
-<span style="font-size: 11px; font-weight: 600; border: 1px solid #C3CFDE; border-radius: 999px; padding: 4px 9px">SENASA</span>
-<span style="font-size: 11px; font-weight: 600; border: 1px solid #C3CFDE; border-radius: 999px; padding: 4px 9px">ISO 14644</span>
-<span style="font-size: 11px; font-weight: 600; border: 1px solid #C3CFDE; border-radius: 999px; padding: 4px 9px">BIM · REVIT</span>
-<span style="font-size: 11px; font-weight: 600; border: 1px solid #C3CFDE; border-radius: 999px; padding: 4px 9px">LAYOUT</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+  <section class="section wrap" aria-labelledby="t-beneficios">
+    <div class="section-head reveal">
+      <span class="eyebrow">Qué resuelve el diagnóstico</span>
+      <h2 id="t-beneficios">Decisiones de layout tomadas con información, no sobre la marcha</h2>
+    </div>
+    <div class="cards-3">
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg></div>
+        <span class="num">01</span>
+        <h3>Detectá problemas de layout</h3>
+        <p>Identificamos cruces de circulación, sectores mal distribuidos y restricciones que afectan el funcionamiento o el crecimiento de tu planta.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 14v6M14 17h6"/></svg></div>
+        <span class="num">02</span>
+        <h3>Evaluá alternativas de ampliación</h3>
+        <p>Analizamos distintas configuraciones espaciales para incorporar equipos, reorganizar procesos y planificar nuevas superficies.</p>
+      </article>
+      <article class="card dark reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+        <span class="num">03</span>
+        <h3>Reducí decisiones costosas</h3>
+        <p>Compará alternativas antes de iniciar una obra y disminuí el riesgo de modificaciones posteriores por decisiones de layout insuficientemente estudiadas.</p>
+      </article>
+    </div>
+  </section>
 
-<section id="servicio" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
-<span style="font-size: 13px; font-weight: 600">✳ Qué recibís</span>
-<h2 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.02em">Todo lo que necesitás para decidir antes de gastar en obra</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="width: 36px; height: 36px; border-radius: 999px; background: #2F6FED; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">01</span><h3 style="margin: 6px 0 0; font-size: 18px; font-weight: 700">Relevamiento</h3><p style="margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.55">Planta actual y plan de crecimiento: producción esperada, productos nuevos y plazos.</p></div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="width: 36px; height: 36px; border-radius: 999px; background: #2F6FED; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">02</span><h3 style="margin: 6px 0 0; font-size: 18px; font-weight: 700">Plano de flujos</h3><p style="margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.55">Recorridos de personal, materiales, producto y residuos, con los cruces marcados.</p></div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="width: 36px; height: 36px; border-radius: 999px; background: #2F6FED; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">03</span><h3 style="margin: 6px 0 0; font-size: 18px; font-weight: 700">Matriz de observaciones</h3><p style="margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.55">Cada punto clasificado por gravedad y con el artículo de la norma que aplica (ANMAT o SENASA).</p></div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="width: 36px; height: 36px; border-radius: 999px; background: #2F6FED; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">04</span><h3 style="margin: 6px 0 0; font-size: 18px; font-weight: 700">Alternativas de layout</h3><p style="margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.55">Dos o tres opciones con m², etapas y orden de inversión, modeladas en BIM.</p></div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="width: 36px; height: 36px; border-radius: 999px; background: #2F6FED; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">05</span><h3 style="margin: 6px 0 0; font-size: 18px; font-weight: 700">Informe ejecutivo</h3><p style="margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.55">De 6 a 10 páginas para la dirección: qué resolver primero, qué planificar y dónde no gastar.</p></div>
-<div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="width: 36px; height: 36px; border-radius: 999px; background: #2F6FED; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">06</span><h3 style="margin: 6px 0 0; font-size: 18px; font-weight: 700">Presentación</h3><p style="margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.55">Reunión de 60 minutos para recorrer las alternativas y definir el próximo paso.</p></div>
-</div>
-</section>
+  <section id="antes-despues" class="section wrap" aria-labelledby="t-compare">
+    <div class="section-head reveal">
+      <span class="eyebrow">Antes y después</span>
+      <h2 id="t-compare">Una mejor distribución cambia cómo funciona tu planta</h2>
+    </div>
+    <div class="compare reveal">
+      <div>
+        <div class="tabs" role="tablist" aria-label="Comparar distribución">
+          <button class="tab" role="tab" id="tab-antes" aria-selected="true" aria-controls="panel-compare" data-view="antes"><span class="dot" style="background:var(--red)" aria-hidden="true"></span>Antes</button>
+          <button class="tab" role="tab" id="tab-despues" aria-selected="false" aria-controls="panel-compare" data-view="despues" tabindex="-1"><span class="dot" style="background:var(--green)" aria-hidden="true"></span>Después</button>
+        </div>
+        <div class="stage" id="panel-compare" role="tabpanel" aria-labelledby="tab-antes">
+          <span class="badge" id="stage-badge" style="background:var(--red)">Antes</span>
+          <img id="img-antes" src="assets/antes.jpg" width="1280" height="720" loading="lazy" alt="Antes: el operario atraviesa las salas de granulación, compresión y recubrimiento para llegar a envasado; el recorrido se marca con una línea roja.">
+          <img id="img-despues" src="assets/despues.jpg" width="1280" height="720" loading="lazy" hidden alt="Después: un pasillo longitudinal independiente da acceso a cada sala; el recorrido se marca con una línea verde.">
+        </div>
+      </div>
+      <div class="compare-copy">
+        <h3>El mismo edificio, otra forma de circular</h3>
+        <div class="state"><span class="bar" style="background:var(--red)"></span><p><strong>Antes</strong>Para llegar a su puesto, el personal atraviesa varias salas de producción.</p></div>
+        <div class="state"><span class="bar" style="background:var(--green)"></span><p><strong>Después</strong>Un pasillo longitudinal independiente lleva a cada sala sin pasar por las intermedias.</p></div>
+        <p class="note">Caso conceptual ilustrativo, elaborado para mostrar el tipo de problema que analiza el diagnóstico. No corresponde a un proyecto de cliente.</p>
+      </div>
+    </div>
+  </section>
 
-<section id="como" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
-<span style="font-size: 13px; font-weight: 600">✳ Cómo funciona</span>
-<h2 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.02em">De la primera llamada al plan, en cuatro pasos</h2>
-</div>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-<li style="border-top: 3px solid #0B2340; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 30px; font-weight: 800; color: #0B2340">1</span><h3 style="margin: 0; font-size: 18px; font-weight: 700">Llamada de 20 minutos</h3><p style="margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.55">Entendemos qué querés lograr, para cuándo y qué te frena hoy.</p></li>
-<li style="border-top: 3px solid #0B2340; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 30px; font-weight: 800; color: #0B2340">2</span><h3 style="margin: 0; font-size: 18px; font-weight: 700">Visita y planos</h3><p style="margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.55">Recorremos la planta y revisamos la documentación existente.</p></li>
-<li style="border-top: 3px solid #0B2340; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 30px; font-weight: 800; color: #0B2340">3</span><h3 style="margin: 0; font-size: 18px; font-weight: 700">Análisis y alternativas</h3><p style="margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.55">Flujos, observaciones según la norma y opciones de layout en BIM.</p></li>
-<li style="border-top: 3px solid #0B2340; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 30px; font-weight: 800; color: #0B2340">4</span><h3 style="margin: 0; font-size: 18px; font-weight: 700">Plan y presentación</h3><p style="margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.55">Te entregamos el plan por etapas y definimos juntos el próximo paso.</p></li>
-</ol>
-</section>
+  <section class="pro" aria-labelledby="t-pro">
+    <div class="wrap pro-grid">
+      <figure class="pro-visual reveal" style="margin:0">
+        <img src="assets/planta-vista.jpg" width="1280" height="720" loading="lazy" alt="Vista axonométrica de salas de producción con equipos y recorridos de circulación.">
+        <figcaption>Análisis de salas y recorridos</figcaption>
+      </figure>
+      <div class="pro-copy reveal">
+        <span class="eyebrow">Quién lo hace</span>
+        <h2 id="t-pro">Un arquitecto que entiende tu planta y tu presupuesto</h2>
+        <p>Arq. Saúl Menem. Analizo y planifico instalaciones industriales con foco en plantas farmacéuticas: distribución, circulaciones y crecimiento por etapas, documentado con metodología BIM.</p>
+        <dl class="cred">
+          <div><dt>Formación</dt><dd>Arquitecto, FADU – UBA. Posgrado en BIM, Universidad de Palermo.</dd></div>
+          <div><dt>Matrículas</dt><dd>CAPBA N° 35024 y CPAU.</dd></div>
+          <div><dt>Experiencia</dt><dd>Proyecto BIM de arquitectura farmacéutica y hospitalaria; coordinación BIM en proyectos de gran escala.</dd></div>
+          <div><dt>Herramientas</dt><dd>Autodesk Revit (certificación Revit MEP), modelado y documentación BIM.</dd></div>
+        </dl>
+        <p class="disclaimer">Trabajo con criterios de la normativa aplicable al diseño (ANMAT, SENASA, ISO 14644). Son referencias de diseño, no certificaciones del estudio.</p>
+        <div class="pro-cta">
+          <a class="btn btn-primary" href="#contacto" data-track="cta_primary_click" data-track-label="profesional">Agendar diagnóstico inicial<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="niveles" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
-<span style="font-size: 13px; font-weight: 600">✳ Niveles</span>
-<h2 style="margin: 0; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.02em">Elegí el alcance según dónde estás</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
-<div style="background: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">Revisión express</h3>
-<p style="margin: 0; color: #4A5B70; font-size: 15px">Para resolver lo urgente o preparar una inspección.</p>
-<p style="margin: 0; font-size: 28px; font-weight: 800">Desde USD 800</p>
-<p style="margin: 0; color: #4A5B70; font-size: 14px">1 semana · plantas de hasta 1.000 m²</p>
-<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8"><li>Lectura de planos existentes</li><li>Una visita a planta</li><li>Las 5 observaciones principales con su solución</li></ul>
-<a href="#contacto" style="margin-top: auto; text-align: center; text-decoration: none; font-weight: 700; border: 2px solid #0B2340; border-radius: 999px; padding: 12px 20px">Consultar</a>
-</div>
-<div style="background: #0B2340; color: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<span style="align-self: flex-start; background: #2F6FED; color: #FFFFFF; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 5px 12px">Recomendado</span>
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">Diagnóstico de crecimiento</h3>
-<p style="margin: 0; color: #C9D6E8; font-size: 15px">Para planificar una ampliación o una mudanza.</p>
-<p style="margin: 0; font-size: 28px; font-weight: 800">Desde USD 3.000</p>
-<p style="margin: 0; color: #C9D6E8; font-size: 14px">2–3 semanas · plantas de hasta 1.000 m²</p>
-<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8"><li>Los 6 entregables completos</li><li>2 o 3 alternativas con m² y etapas</li><li>Orden de inversión recomendado</li></ul>
-<a href="#contacto" style="margin-top: auto; text-align: center; text-decoration: none; color: #FFFFFF; background: #2F6FED; font-weight: 700; border-radius: 999px; padding: 12px 20px">Agendar llamada</a>
-</div>
-<div style="background: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">Diagnóstico + anteproyecto</h3>
-<p style="margin: 0; color: #4A5B70; font-size: 15px">Para quien ya decidió crecer.</p>
-<p style="margin: 0; font-size: 28px; font-weight: 800">Desde USD 6.500</p>
-<p style="margin: 0; color: #4A5B70; font-size: 14px">5–6 semanas · plantas de hasta 1.000 m²</p>
-<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8"><li>Todo el diagnóstico</li><li>Desarrollo de la alternativa elegida</li><li>Modelo en Revit listo para cotizar</li></ul>
-<a href="#contacto" style="margin-top: auto; text-align: center; text-decoration: none; font-weight: 700; border: 2px solid #0B2340; border-radius: 999px; padding: 12px 20px">Consultar</a>
-</div>
-</div>
-<div id="precios" style="background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px"><h3 style="margin: 0; font-size: 22px; font-weight: 700">Precio según la superficie de tu planta</h3><p style="margin: 0; color: #4A5B70; font-size: 15px; line-height: 1.6">Se toma la superficie cubierta de la planta que se analiza, existente o proyectada.</p><div style="overflow-x: auto"><table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px"><thead><tr style="background: #F3F6FA"><th scope="col" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #DCE4EE">Superficie de planta</th><th scope="col" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #DCE4EE">Revisión express</th><th scope="col" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #DCE4EE; background: #EEF3FB">Diagnóstico de crecimiento</th><th scope="col" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #DCE4EE">Diagnóstico + anteproyecto</th></tr></thead><tbody><tr><th scope="row" style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE; text-align: left; font-weight: 600">Hasta 1.000 m²</th><td style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE">USD 800</td><td style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE; background: #EEF3FB; font-weight: 700">USD 3.000</td><td style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE">USD 6.500</td></tr><tr><th scope="row" style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE; text-align: left; font-weight: 600">1.000 a 3.000 m²</th><td style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE">USD 1.200</td><td style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE; background: #EEF3FB; font-weight: 700">USD 4.500</td><td style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE">USD 9.000</td></tr><tr><th scope="row" style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE; text-align: left; font-weight: 600">3.000 a 6.000 m²</th><td style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE">USD 1.800</td><td style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE; background: #EEF3FB; font-weight: 700">USD 6.500</td><td style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE">USD 13.000</td></tr><tr><th scope="row" style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE; text-align: left; font-weight: 600">Más de 6.000 m²</th><td style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE">A medida</td><td style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE; background: #EEF3FB; font-weight: 700">A medida</td><td style="padding: 14px 16px; border-bottom: 1px solid #DCE4EE">A medida</td></tr></tbody></table></div><p style="margin: 0; color: #4A5B70; font-size: 14px; line-height: 1.6">Valores de referencia en dólares, más IVA. El precio final es fijo y se confirma después de la llamada, según superficie, complejidad y cantidad de productos. Fuera del AMBA, los viáticos se presupuestan aparte.</p></div>
-</section>
+  <section id="entregables" class="section wrap" aria-labelledby="t-deliv">
+    <div class="section-head reveal">
+      <span class="eyebrow">Entregables</span>
+      <h2 id="t-deliv">Todo lo que necesitás para decidir antes de gastar en obra</h2>
+    </div>
+    <div class="deliv">
+      <article class="card reveal"><span class="num">01</span><h3>Layout arquitectónico</h3><p>Planos de la situación actual y propuesta de reorganización, de acuerdo con el alcance contratado.</p></article>
+      <article class="card reveal"><span class="num">02</span><h3>Análisis de circulaciones</h3><p>Estudio de recorridos de personal y materiales, y de las posibles interferencias entre ellos.</p></article>
+      <article class="card reveal"><span class="num">03</span><h3>Alternativas de crecimiento</h3><p>Evaluación de diferentes opciones de ampliación o reorganización, con superficies y etapas.</p></article>
+      <article class="card dark reveal"><span class="num">04</span><h3>Informe técnico</h3><p>Observaciones, prioridades y recomendaciones para tomar las siguientes decisiones.</p></article>
+    </div>
+    <div class="complement reveal"><strong>También incluye:</strong><span class="chip">Relevamiento</span><span class="chip">Presentación ejecutiva</span></div>
+  </section>
 
-<section id="preguntas" style="max-width: 880px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0 0 8px; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -0.02em">Preguntas frecuentes</h2>
-<details style="background: #FFFFFF; border-radius: 16px; padding: 20px 24px"><summary style="font-weight: 700; font-size: 17px">¿El diagnóstico garantiza la habilitación?</summary><p style="margin: 12px 0 0; color: #4A5B70; font-size: 15px; line-height: 1.6">No. La habilitación la otorga el organismo. El diagnóstico identifica los riesgos de observación del layout según la norma y te da alternativas para resolverlos antes de invertir.</p></details>
-<details style="background: #FFFFFF; border-radius: 16px; padding: 20px 24px"><summary style="font-weight: 700; font-size: 17px">¿Incluye HVAC, agua o validaciones?</summary><p style="margin: 12px 0 0; color: #4A5B70; font-size: 15px; line-height: 1.6">No en el diagnóstico: HVAC, agua y validaciones se desarrollan en la etapa de proyecto. En el diagnóstico dejamos previstos los espacios técnicos, los recorridos y las salas de máquinas que esas instalaciones van a necesitar.</p></details>
-<details style="background: #FFFFFF; border-radius: 16px; padding: 20px 24px"><summary style="font-weight: 700; font-size: 17px">¿Trabajan fuera del AMBA?</summary><p style="margin: 12px 0 0; color: #4A5B70; font-size: 15px; line-height: 1.6">Sí, trabajamos en todo el país. Fuera del AMBA, los viáticos se presupuestan aparte.</p></details>
-<details style="background: #FFFFFF; border-radius: 16px; padding: 20px 24px"><summary style="font-weight: 700; font-size: 17px">¿Firman acuerdo de confidencialidad?</summary><p style="margin: 12px 0 0; color: #4A5B70; font-size: 15px; line-height: 1.6">Sí, antes de recibir planos o visitar la planta.</p></details>
-</section>
+  <section id="proceso" class="section wrap" aria-labelledby="t-proceso">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2 id="t-proceso">De la primera llamada al plan, en cuatro pasos</h2>
+    </div>
+    <ol class="timeline">
+      <li class="step reveal"><span class="n">1</span><h3>Llamada de 20 minutos</h3><p>Entendemos qué querés lograr, para cuándo y qué te frena hoy.</p><p class="res"><b>Resultado:</b> alcance y nivel recomendado.</p></li>
+      <li class="step reveal"><span class="n">2</span><h3>Visita y revisión de planos</h3><p>Recorremos la planta y revisamos la documentación existente.</p><p class="res"><b>Resultado:</b> relevamiento de la situación actual.</p></li>
+      <li class="step reveal"><span class="n">3</span><h3>Análisis y alternativas</h3><p>Estudiamos circulaciones y desarrollamos opciones de layout en BIM.</p><p class="res"><b>Resultado:</b> alternativas comparables.</p></li>
+      <li class="step reveal"><span class="n">4</span><h3>Plan y presentación</h3><p>Presentamos el informe y definimos juntos el próximo paso.</p><p class="res"><b>Resultado:</b> plan de crecimiento por etapas.</p></li>
+    </ol>
+    <p class="plazo reveal">El plazo de 2–3 semanas se cuenta desde la visita a planta y la recepción de la documentación disponible.</p>
+  </section>
 
-<section id="contacto" style="padding: 96px 24px 0">
-<div style="max-width: 1200px; margin: 0 auto; background: #0B2340; border-radius: 28px; padding: 56px 40px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; color: #FFFFFF; font-weight: 800; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; text-transform: uppercase">Antes de gastar en obra, <span style="color: #8FB4F5">planificala</span></h2>
-<p style="margin: 0; color: #C9D6E8; font-size: 17px; line-height: 1.6">Contame qué problema tenés hoy y qué querés hacer. Coordinamos una llamada de 20 minutos, sin compromiso.</p>
-<a href="https://wa.me/5493804376661" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; font-weight: 700; border: 2px solid #2F6FED; border-radius: 999px; padding: 12px 20px">WhatsApp +54 380 437-6661</a>
-</div>
-<form id="form-contacto" style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px"><label style="display: flex; flex-direction: column; gap: 6px; color: #C9D6E8; font-size: 14px">Nombre<input name="nombre" type="text" required="" style="border: 1px solid #234775; background: #12305A; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 15px"></label><label style="display: flex; flex-direction: column; gap: 6px; color: #C9D6E8; font-size: 14px">Empresa<input name="empresa" type="text" style="border: 1px solid #234775; background: #12305A; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 15px"></label><label style="display: flex; flex-direction: column; gap: 6px; color: #C9D6E8; font-size: 14px">Rubro<select name="rubro" style="border: 1px solid #234775; background: #12305A; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 15px"><option>Medicamentos</option><option>Cosmética</option><option>Domisanitarios</option><option>Veterinarios</option></select></label><label style="display: flex; flex-direction: column; gap: 6px; color: #C9D6E8; font-size: 14px">Superficie de planta<select name="m2" style="border: 1px solid #234775; background: #12305A; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 15px"><option>Hasta 1.000 m²</option><option>1.000 a 3.000 m²</option><option>3.000 a 6.000 m²</option><option>Más de 6.000 m²</option></select></label><label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; color: #C9D6E8; font-size: 14px">¿Para cuándo?<select name="plazo" style="border: 1px solid #234775; background: #12305A; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 15px"><option>Menos de 6 meses</option><option>6 a 12 meses</option><option>Más de 12 meses</option></select></label><label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; color: #C9D6E8; font-size: 14px">¿Qué problema querés resolver?<textarea name="mensaje" rows="3" style="border: 1px solid #234775; background: #12305A; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 15px; resize: vertical"></textarea></label><button type="submit" style="grid-column: 1 / -1; background: #2F6FED; color: #FFFFFF; border: 0; border-radius: 999px; padding: 16px 24px; font-size: 16px; font-weight: 700; cursor: pointer">Enviar por WhatsApp »</button></form>
-</div>
-</section>
+  <section id="precios" class="section wrap" aria-labelledby="t-precios">
+    <div class="section-head reveal">
+      <span class="eyebrow">Planes y precios</span>
+      <h2 id="t-precios">Elegí el alcance según dónde estás</h2>
+    </div>
+    <div class="plans" data-track-view="plans_view">
+      <article class="plan reveal">
+        <h3>Revisión express</h3>
+        <p class="for">Para resolver lo urgente o preparar una inspección.</p>
+        <div class="price"><span class="from">Desde</span><span class="amount">USD 800</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
+        <span class="time">1 semana</span>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Lectura de planos existentes</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Una visita a planta</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Las 5 observaciones principales con su solución</li>
+        </ul>
+        <a class="btn btn-outline" href="#contacto" data-track="cta_plan_click" data-track-label="express">Consultar</a>
+      </article>
+      <article class="plan featured reveal">
+        <span class="tag">Recomendado</span>
+        <h3>Diagnóstico de crecimiento</h3>
+        <p class="for">Para planificar una ampliación o una reorganización.</p>
+        <div class="price"><span class="from">Desde</span><span class="amount">USD 3.000</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
+        <span class="time">2–3 semanas</span>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Los 4 entregables, relevamiento y presentación</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Alternativas con superficies y etapas</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Orden de inversión recomendado</li>
+        </ul>
+        <a class="btn btn-primary" href="#contacto" data-track="cta_primary_click" data-track-label="plan_diagnostico">Agendar diagnóstico inicial<span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+      <article class="plan reveal">
+        <h3>Diagnóstico + anteproyecto</h3>
+        <p class="for">Para quien ya decidió crecer.</p>
+        <div class="price"><span class="from">Desde</span><span class="amount">USD 6.500</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
+        <span class="time">5–6 semanas</span>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Todo el diagnóstico</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Desarrollo de la alternativa elegida</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Modelo en Revit listo para cotizar</li>
+        </ul>
+        <a class="btn btn-outline" href="#contacto" data-track="cta_plan_click" data-track-label="anteproyecto">Consultar</a>
+      </article>
+    </div>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 0">
-<div style="background: #2F6FED; color: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-size: 22px; font-weight: 800">Checklist gratis: 10 errores de layout que se observan en inspección</h2>
-<p style="margin: 0; color: #E3ECFD; font-size: 15px">Revisalo con tu equipo en 15 minutos.</p>
-</div>
-<a href="https://wa.me/5493804376661?text=Hola%20Sa%C3%BAl%2C%20quiero%20el%20checklist%20de%2010%20errores%20de%20layout." target="_blank" rel="noopener" style="flex: 0 0 auto; background: #0B2340; color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 14px 22px; font-size: 15px; font-weight: 700">Pedirlo por WhatsApp »</a>
-</div>
-</section>
+    <div class="table-card reveal">
+      <h3>Precio según la superficie de tu planta</h3>
+      <p>Se toma la superficie cubierta de la planta que se analiza, existente o proyectada.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de precios por superficie">
+        <table>
+          <thead><tr><th scope="col">Superficie de planta</th><th scope="col">Revisión express</th><th scope="col" class="col-featured">Diagnóstico de crecimiento</th><th scope="col">Diagnóstico + anteproyecto</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hasta 1.000 m²</th><td>USD 800</td><td class="col-featured">USD 3.000</td><td>USD 6.500</td></tr>
+            <tr><th scope="row">1.000 a 3.000 m²</th><td>USD 1.200</td><td class="col-featured">USD 4.500</td><td>USD 9.000</td></tr>
+            <tr><th scope="row">3.000 a 6.000 m²</th><td>USD 1.800</td><td class="col-featured">USD 6.500</td><td>USD 13.000</td></tr>
+            <tr><th scope="row">Más de 6.000 m²</th><td>A medida</td><td class="col-featured">A medida</td><td>A medida</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">Deslizá la tabla hacia los costados para ver todas las columnas.</p>
+      <ul class="conditions">
+        <li>Valores de referencia en dólares estadounidenses, más IVA.</li>
+        <li>El precio final es fijo y se confirma después de la llamada, según superficie, complejidad y cantidad de productos.</li>
+        <li>Fuera del AMBA, los viáticos se presupuestan aparte.</li>
+      </ul>
+    </div>
+  </section>
 
-<footer style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; color: #4A5B70; font-size: 14px">
-<span>Menber Arquitectos · Buenos Aires</span>
-<span>Arq. Saúl Menem · CAPBA · CPAU</span>
+  <section id="preguntas" class="section wrap" aria-labelledby="t-faq">
+    <div class="section-head reveal" style="margin-left:auto;margin-right:auto;max-width:880px">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 id="t-faq">Lo que suelen preguntarnos</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>¿El diagnóstico garantiza la habilitación?<span class="plus" aria-hidden="true"></span></summary><p class="answer">No. La habilitación la otorga el organismo correspondiente. El diagnóstico identifica los riesgos de observación del layout según la normativa aplicable y propone alternativas para resolverlos antes de invertir.</p></details>
+      <details class="reveal"><summary>¿Incluye HVAC, agua o validaciones?<span class="plus" aria-hidden="true"></span></summary><p class="answer">No en el diagnóstico: HVAC, agua y validaciones se desarrollan en la etapa de proyecto. En el diagnóstico dejamos previstos los espacios técnicos, los recorridos y las salas de máquinas que esas instalaciones van a necesitar.</p></details>
+      <details class="reveal"><summary>¿Puedo contratar el diagnóstico si todavía no definí cuánto voy a ampliar?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí. Justamente el diagnóstico ayuda a definirlo: a partir de tu producción actual y esperada, evaluamos cuánta superficie y qué reorganización necesitás, y en qué etapas.</p></details>
+      <details class="reveal"><summary>¿Qué información necesito entregar para comenzar?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Los planos existentes (si los hay), una descripción de los productos y procesos, la producción actual y la esperada, y los plazos que manejás. Si no hay planos actualizados, se resuelven con el relevamiento.</p></details>
+      <details class="reveal"><summary>¿Qué diferencia hay entre diagnóstico y proyecto ejecutivo?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico define qué conviene hacer y en qué orden: problemas, alternativas y plan por etapas. El proyecto ejecutivo documenta la alternativa elegida para construirla, junto con las ingenierías.</p></details>
+      <details class="reveal"><summary>¿Trabajan fuera del AMBA?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí, trabajamos en todo el país. Fuera del AMBA, los viáticos se presupuestan aparte.</p></details>
+      <details class="reveal"><summary>¿Firman acuerdos de confidencialidad?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí, antes de recibir planos o visitar la planta.</p></details>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact" aria-labelledby="t-contacto">
+    <div class="contact-box reveal">
+      <div class="contact-copy">
+        <h2 id="t-contacto">Antes de gastar en obra, <em>planificá.</em></h2>
+        <p>Contanos qué querés resolver. Te respondemos para coordinar una llamada de 20 minutos, sin compromiso.</p>
+        <a class="btn btn-ghost" href="https://wa.me/5493804376661" target="_blank" rel="noopener" style="align-self:flex-start" data-track="whatsapp_click" data-track-label="contacto">WhatsApp +54 380 437-6661</a>
+        <p class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>La información que compartas se usa solo para responder tu consulta y se trata de forma confidencial. Firmamos acuerdo de confidencialidad antes de recibir planos.</p>
+      </div>
+      <form id="form-contacto" novalidate>
+        <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre"><span class="err" id="e-nombre" aria-live="polite"></span></div>
+        <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" required aria-describedby="e-empresa"><span class="err" id="e-empresa" aria-live="polite"></span></div>
+        <div class="field full"><label for="f-contacto">Email o WhatsApp</label><input id="f-contacto" name="contacto" autocomplete="email" required aria-describedby="e-contacto" placeholder="para responderte"><span class="err" id="e-contacto" aria-live="polite"></span></div>
+        <div class="field full"><label for="f-mensaje">¿Qué querés resolver?</label><textarea id="f-mensaje" name="mensaje" rows="3" required aria-describedby="e-mensaje" placeholder="Ej.: necesitamos sumar una línea de envasado y no sabemos dónde ubicarla."></textarea><span class="err" id="e-mensaje" aria-live="polite"></span></div>
+        <details class="more">
+          <summary>Más datos <span class="opt">&nbsp;(opcional, nos ayuda a preparar la llamada)</span></summary>
+          <div class="more-grid">
+            <div class="field"><label for="f-rubro">Rubro</label><select id="f-rubro" name="rubro"><option value="">—</option><option>Medicamentos</option><option>Cosmética</option><option>Domisanitarios</option><option>Veterinarios</option></select></div>
+            <div class="field"><label for="f-m2">Superficie</label><select id="f-m2" name="m2"><option value="">—</option><option>Hasta 1.000 m²</option><option>1.000 a 3.000 m²</option><option>3.000 a 6.000 m²</option><option>Más de 6.000 m²</option></select></div>
+            <div class="field"><label for="f-plazo">Plazo</label><select id="f-plazo" name="plazo"><option value="">—</option><option>Menos de 6 meses</option><option>6 a 12 meses</option><option>Más de 12 meses</option></select></div>
+          </div>
+        </details>
+        <button class="btn btn-primary" type="submit">Enviar consulta por WhatsApp<span class="arrow" aria-hidden="true">→</span></button>
+        <p class="status" id="form-status" role="status" aria-live="polite">Se abre WhatsApp con tu consulta ya escrita; solo tenés que enviarla.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Menber Arquitectos · Buenos Aires, Argentina</span>
+    <span>Arq. Saúl Menem · CAPBA N° 35024 · CPAU · <a href="https://wa.me/5493804376661" target="_blank" rel="noopener" data-track="whatsapp_click" data-track-label="footer">+54 380 437-6661</a></span>
+  </div>
 </footer>
 
-</div>
-<script id="wa-script">document.getElementById("form-contacto").addEventListener("submit",function(e){e.preventDefault();var f=e.target;var t="Hola Saúl, soy "+f.nombre.value+(f.empresa.value?" de "+f.empresa.value:"")+". Rubro: "+f.rubro.value+". Superficie: "+f.m2.value+". Plazo: "+f.plazo.value+"."+(f.mensaje.value?" "+f.mensaje.value:"");window.open("https://wa.me/5493804376661?text="+encodeURIComponent(t),"_blank");});</script>
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Analítica: eventos identificados. Sin plataforma configurada, solo se envían a dataLayer si existe. */
+  function track(name, label){
+    var ev = {event: name, label: label || ''};
+    if (window.dataLayer && typeof window.dataLayer.push === 'function') window.dataLayer.push(ev);
+  }
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-track]');
+    if (el) track(el.getAttribute('data-track'), el.getAttribute('data-track-label'));
+  });
+
+  /* Video del hero: respeta movimiento reducido */
+  var video = document.getElementById('hero-video');
+  if (video && reduce){ video.removeAttribute('autoplay'); video.pause(); }
+
+  /* Aparición al hacer scroll + vista de planes */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else { revealEls.forEach(function(el){ el.classList.add('in'); }); }
+  var plans = document.querySelector('[data-track-view]');
+  if (plans && 'IntersectionObserver' in window){
+    var seen = false;
+    new IntersectionObserver(function(en, obs){ if (!seen && en[0].isIntersecting){ seen = true; track('plans_view'); obs.disconnect(); } }, {threshold:0.4}).observe(plans);
+  }
+
+  /* Antes / después con pestañas accesibles */
+  var tabs = document.querySelectorAll('.tab');
+  var imgA = document.getElementById('img-antes'), imgD = document.getElementById('img-despues');
+  var badge = document.getElementById('stage-badge'), panel = document.getElementById('panel-compare');
+  var compareTracked = false;
+  function show(view, focus){
+    tabs.forEach(function(t){
+      var on = t.dataset.view === view;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on){ panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); }
+    });
+    var antes = view === 'antes';
+    imgA.hidden = !antes; imgD.hidden = antes;
+    badge.textContent = antes ? 'Antes' : 'Después';
+    badge.style.background = antes ? 'var(--red)' : 'var(--green)';
+    if (!compareTracked){ compareTracked = true; track('compare_interaction'); }
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ show(t.dataset.view); });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        show(next.dataset.view, true);
+      }
+    });
+  });
+
+  /* Formulario: validación y envío por WhatsApp */
+  var form = document.getElementById('form-contacto');
+  var status = document.getElementById('form-status');
+  var rules = {
+    nombre: 'Ingresá tu nombre.',
+    empresa: 'Ingresá el nombre de la empresa.',
+    contacto: 'Dejanos un email o un WhatsApp para responderte.',
+    mensaje: 'Contanos brevemente qué querés resolver.'
+  };
+  function check(name){
+    var input = form.elements[name], ok = input.value.trim().length > 1;
+    input.closest('.field').classList.toggle('invalid', !ok);
+    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    document.getElementById('e-' + name).textContent = ok ? '' : rules[name];
+    return ok;
+  }
+  Object.keys(rules).forEach(function(n){ form.elements[n].addEventListener('blur', function(){ if (this.value) check(n); }); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = Object.keys(rules).filter(function(n){ return !check(n); });
+    if (bad.length){
+      status.className = 'status';
+      status.textContent = 'Revisá los campos marcados.';
+      form.elements[bad[0]].focus();
+      return;
+    }
+    var f = form.elements;
+    var lines = ['Hola Saúl, soy ' + f.nombre.value.trim() + ' de ' + f.empresa.value.trim() + '.',
+                 'Contacto: ' + f.contacto.value.trim() + '.',
+                 'Consulta: ' + f.mensaje.value.trim()];
+    var extra = [];
+    if (f.rubro.value) extra.push('Rubro: ' + f.rubro.value);
+    if (f.m2.value) extra.push('Superficie: ' + f.m2.value);
+    if (f.plazo.value) extra.push('Plazo: ' + f.plazo.value);
+    if (extra.length) lines.push(extra.join(' · '));
+    window.open('https://wa.me/5493804376661?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    track('form_submit', 'whatsapp');
+    status.className = 'status ok';
+    status.textContent = 'Listo: se abrió WhatsApp con tu consulta. Si no se abrió, escribinos al +54 380 437-6661.';
+  });
+})();
+</script>
 </body>
 </html>
