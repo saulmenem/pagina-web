@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Layout y estrategia de crecimiento | Menber Arquitectos</title>
 <meta name="description" content="Diseño de layout y estrategia de crecimiento para plantas farmacéuticas: diagnóstico espacial, reorganización y ampliación por etapas antes de invertir en obra.">
-<meta name="theme-color" content="#0B2340">
+<meta name="theme-color" content="#FFFFFF">
 <!-- URL canónica: completar cuando el sitio tenga dominio definitivo -->
 <!-- <link rel="canonical" href="https://DOMINIO/"> -->
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta property="og:image" content="assets/propuesta-crecimiento.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/poster-hero.jpg">
 <script type="application/ld+json">
 {
@@ -31,570 +31,527 @@
 </script>
 <style>
 :root{
-  --navy:#0B2340; --navy-2:#12305A; --line-dark:#234775;
-  --blue:#2F6FED; --blue-hover:#1E5BD8; --blue-light:#8FB4F5;
-  --ink:#0B1B2E; --muted:#4A5B70; --soft:#C9D6E8;
-  --bg:#F3F6FA; --white:#FFFFFF; --border:#DCE4EE; --tint:#EEF3FB;
-  --red:#D93A3A; --green:#1F9D55;
-  --r-lg:24px; --r-md:18px; --r-sm:12px;
-  --ease:cubic-bezier(.2,.7,.2,1); --t-fast:160ms; --t-med:280ms; --t-slow:600ms;
-  --wrap:1200px;
+  --ink:#0B1B2E; --ink-2:#2A3441; --gray:#6A7380; --line:#E3E6EA; --paper:#FFFFFF; --mist:#F5F6F7;
+  --accent:#2F6FED; --green:#1F9D55; --status:#7A8491;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --wrap:1320px; --gut:clamp(20px,4vw,56px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img,video{max-width:100%;height:auto;display:block}
 a{color:inherit}
-h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-0.02em}
+h1,h2,h3{margin:0;font-family:'Inter Tight',Inter,sans-serif;font-weight:300;letter-spacing:-0.025em;line-height:1.08}
 p{margin:0}
-:focus-visible{outline:3px solid var(--blue-light);outline-offset:3px;border-radius:6px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--white);color:var(--ink);padding:10px 14px;border-radius:8px;z-index:10}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--paper);padding:10px 14px;z-index:10}
 .skip:focus{left:12px}
 
-/* botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--blue);color:var(--white);padding:6px 6px 6px 24px}
-.btn-primary:hover{background:var(--blue-hover)}
-.btn-primary .arrow{width:38px;height:38px;border-radius:999px;background:var(--white);color:var(--blue);display:inline-flex;align-items:center;justify-content:center;transition:transform var(--t-med) var(--ease)}
-.btn-primary:hover .arrow{transform:translateX(3px)}
-.btn-ghost{padding:10px 22px;color:var(--white);border-color:var(--line-dark)}
-.btn-ghost:hover{border-color:var(--blue-light)}
-.btn-outline{padding:10px 22px;color:var(--ink);border-color:var(--ink)}
-.btn-outline:hover{background:var(--ink);color:var(--white)}
+/* tipografía de apoyo */
+.label{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:var(--ink-2);max-width:620px}
+.muted{color:var(--gray)}
+.small{font-size:14px;color:var(--gray)}
 
-/* encabezados de sección */
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--blue)}
-.section{padding-top:104px}
-.section-head{display:flex;flex-direction:column;gap:14px;max-width:760px;margin-bottom:40px}
-.section-head h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
-.section-head p{color:var(--muted);font-size:17px}
+/* enlaces y botones */
+.link{display:inline-flex;align-items:center;gap:10px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;transition:gap .3s var(--ease),color .2s}
+.link:hover{gap:16px;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:52px;padding:14px 22px;font:500 15px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);transition:background .25s var(--ease),color .25s var(--ease),border-color .25s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn-solid{background:var(--ink);color:var(--paper)}
+.btn-solid:hover{background:var(--accent);border-color:var(--accent)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
 
-/* barra superior y navegación */
-.topbar{background:var(--blue);color:var(--white);font-size:13px;font-weight:500}
-.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:8px;padding-bottom:8px}
-.topbar a{color:var(--white);font-weight:700;text-decoration:none}
-.hero{background:var(--navy);color:var(--white)}
-.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-dark)}
-.brand{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-weight:800;font-size:19px}
-.nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
-.nav-links a{color:#E4ECF6;text-decoration:none;font-size:14px;font-weight:500;padding:6px 0;transition:color var(--t-fast) var(--ease)}
-.nav-links a:hover{color:var(--blue-light)}
-.nav-links .btn{color:var(--white);padding:4px 4px 4px 18px;min-height:44px;font-size:14px}
-.nav-links .btn .arrow{width:34px;height:34px}
+/* navegación */
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.brand{text-decoration:none;font-family:'Inter Tight',sans-serif;font-weight:500;font-size:17px;letter-spacing:.02em}
+.brand span{color:var(--gray);font-weight:400}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:32px;font-size:14px}
+.nav ul a{text-decoration:none;color:var(--ink-2);transition:color .2s}
+.nav ul a:hover{color:var(--accent)}
+.nav .cta{font-size:14px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
 
 /* hero */
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:64px 0 88px}
-.hero-copy{display:flex;flex-direction:column;gap:24px}
-.hero h1{font-size:clamp(36px,4.6vw,60px);font-weight:800;line-height:1.04;text-transform:uppercase}
-.hero h1 em{font-style:normal;color:var(--blue-light)}
-.hero-sub{color:var(--soft);font-size:18px;max-width:540px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.trust{display:flex;flex-wrap:wrap;gap:10px 22px;padding:20px 0 0;margin:4px 0 0;border-top:1px solid var(--line-dark);list-style:none}
-.trust li{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:14px}
-.trust svg{flex:none}
-.hero-media{position:relative;border-radius:28px;overflow:hidden;background:#F6F5F8;border:1px solid var(--line-dark);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);aspect-ratio:16/9}
-.hero-media video,.hero-media img{width:100%;height:100%!important;object-fit:contain;background:#F6F5F8}
-.media-tag{position:absolute;left:14px;bottom:14px;background:rgba(11,35,64,.86);color:var(--white);font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px}
+.hero{padding:clamp(56px,9vw,120px) 0 clamp(40px,5vw,64px)}
+.hero .label{display:block;margin-bottom:28px}
+.hero h1{font-size:clamp(44px,7.2vw,104px);max-width:1100px}
+.hero h1 em{font-style:normal;color:var(--gray)}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-top:clamp(32px,4vw,56px)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.figure{margin:0}
+.figure .frame{background:#F6F5F8;overflow:hidden}
+.hero-media{aspect-ratio:16/9;width:100%}
+.hero-media video{width:100%;height:100%!important;object-fit:contain}
+.caption{display:flex;justify-content:space-between;gap:16px;padding-top:14px;font-size:13px;color:var(--gray);border-top:1px solid var(--line);margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:clamp(48px,6vw,80px)}
+.facts div{padding:20px 24px 0 0}
+.facts dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:6px}
+.facts dd{margin:0;font-family:'Inter Tight',sans-serif;font-size:clamp(20px,2vw,26px);font-weight:300}
 
-/* beneficios */
-.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;display:flex;flex-direction:column;gap:14px;height:100%;transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease),border-color var(--t-med) var(--ease)}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(11,35,64,.35);border-color:#C3CFDE}
-.card .num{font-size:14px;font-weight:800;color:var(--blue);letter-spacing:.04em}
-.card .icon{width:52px;height:52px;border-radius:14px;background:var(--tint);display:flex;align-items:center;justify-content:center;transition:transform var(--t-med) var(--ease)}
-.card:hover .icon{transform:rotate(-4deg) scale(1.05)}
-.card h3{font-size:21px;font-weight:700}
-.card p{color:var(--muted);font-size:16px}
-.card.dark{background:var(--navy);border-color:var(--navy);color:var(--white)}
-.card.dark p{color:var(--soft)}
-.card.dark .icon{background:var(--navy-2)}
-.card.dark .num{color:var(--blue-light)}
+/* secciones */
+.section{padding:clamp(88px,11vw,160px) 0 0}
+.sec-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.sec-label{grid-column:1/4;padding-top:10px}
+.sec-body{grid-column:4/13}
+.sec-body > h2{font-size:clamp(32px,4.2vw,58px);max-width:900px}
+.sec-body > .lead{margin-top:24px}
+.rule{border-top:1px solid var(--line)}
 
-/* antes / después */
-.compare{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center}
-.tabs{display:inline-flex;background:var(--bg);border-radius:999px;padding:5px;gap:4px;margin-bottom:16px}
-.tab{border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;color:var(--muted);padding:10px 22px;min-height:44px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-.tab .dot{width:10px;height:10px;border-radius:999px}
-.tab[aria-selected="true"]{background:var(--white);color:var(--ink);box-shadow:0 2px 8px rgba(11,35,64,.12)}
-.stage{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:#F6F5F8}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity var(--t-slow) var(--ease)}
+/* manifiesto */
+.statement{font-family:'Inter Tight',sans-serif;font-weight:300;font-size:clamp(40px,6.4vw,92px);line-height:1.04;letter-spacing:-0.03em}
+.statement a{text-decoration:none;color:var(--ink);transition:color .25s}
+.statement a:hover{color:var(--accent)}
+.statement .dim{color:#B7BDC5}
+.cols-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:clamp(48px,6vw,80px)}
+.col{border-top:1px solid var(--ink);padding-top:20px}
+.col .n{font-size:13px;color:var(--gray);font-variant-numeric:tabular-nums}
+.col h3{font-size:clamp(22px,2vw,28px);margin:14px 0 12px;font-weight:400}
+.col p{color:var(--ink-2);font-size:16px}
+
+/* comparación */
+.switch{display:flex;gap:28px;margin:40px 0 18px;border-bottom:1px solid var(--line)}
+.tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:0 0 14px;font:500 15px Inter,sans-serif;color:var(--gray);cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;transition:color .2s,border-color .2s}
+.tab .dot{width:8px;height:8px;border-radius:50%}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.stage{position:relative;aspect-ratio:3/2;background:#F6F5F8;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s var(--ease)}
 .stage img[hidden]{display:block;opacity:0;pointer-events:none}
-.stage .badge{position:absolute;left:14px;top:14px;z-index:2;font-size:13px;font-weight:700;color:var(--white);padding:6px 12px;border-radius:999px}
-.compare-copy{display:flex;flex-direction:column;gap:16px}
-.compare-copy h3{font-size:22px}
-.compare-copy .state{display:flex;gap:12px;align-items:flex-start}
-.compare-copy .state .bar{flex:none;width:6px;align-self:stretch;border-radius:6px}
-.compare-copy .state p{color:var(--muted)}
-.compare-copy .state strong{display:block;color:var(--ink)}
-.note{font-size:14px;color:var(--muted)}
+.stage .badge{position:absolute;left:16px;top:14px;z-index:2;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.compare-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:36px}
+.compare-notes div{border-top:1px solid var(--line);padding-top:16px}
+.compare-notes strong{display:flex;align-items:center;gap:10px;font-weight:500;margin-bottom:6px}
+.compare-notes i{width:10px;height:10px;flex:none}
+.compare-notes p{color:var(--ink-2);font-size:15px}
+.note{margin-top:24px;font-size:13px;color:var(--gray)}
 
-/* profesional */
-.pro{background:var(--white);margin-top:104px;padding:96px 0}
-.pro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.pro-visual{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);background:#F6F5F8}
-.pro-visual{background:#FFFFFF}
-.pro-visual img{width:100%;height:auto;object-fit:contain;padding:12px}
-.pro-visual figcaption{position:static!important;display:inline-block;margin:0 0 14px 14px}
-.pro-visual figcaption{position:absolute;left:14px;bottom:14px;background:rgba(11,35,64,.86);color:var(--white);font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px}
-.pro-copy{display:flex;flex-direction:column;gap:20px}
-.pro-copy h2{font-size:clamp(28px,3.2vw,40px);font-weight:800}
-.pro-copy > p{color:var(--muted);font-size:17px}
-.person{display:flex;align-items:center;gap:16px}
-.person img{width:76px;height:76px;border-radius:999px;object-fit:cover;border:3px solid var(--white);box-shadow:0 0 0 2px var(--blue),0 10px 24px -12px rgba(11,35,64,.45);flex:none}
-.person strong{display:block;font-size:18px;color:var(--ink)}
-.person span{font-size:14px;color:var(--muted)}
-.cred{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
-.cred div{background:var(--bg);border-radius:var(--r-sm);padding:16px 18px}
-.cred dt{font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-.cred dd{margin:0;font-size:15px;color:var(--ink)}
-.disclaimer{font-size:13px;color:var(--muted)}
-.pro-cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+/* quién */
+.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:48px}
+.about .portrait{grid-column:4/7}
+.about .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.02);transition:filter .6s var(--ease)}
+.about .portrait:hover img{filter:none}
+.about .bio{grid-column:8/13;display:flex;flex-direction:column;gap:28px;align-self:end}
+.about .bio h3{font-size:clamp(26px,2.4vw,34px);font-weight:400}
+.defs{margin:0;border-top:1px solid var(--line)}
+.defs div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.defs dt{color:var(--gray)}
+.defs dd{margin:0}
+.about .wide{grid-column:4/13}
+.about .wide .frame{background:#fff;border:1px solid var(--line)}
+.about .wide img{margin:0 auto;padding:clamp(12px,3vw,40px);max-height:720px;width:auto}
 
 /* entregables */
-.deliv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.deliv .card{padding:28px}
-.deliv .card h3{font-size:19px}
-.complement{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--white);border:1px dashed #C3CFDE;border-radius:var(--r-md);padding:18px 22px;color:var(--muted);font-size:15px}
-.complement strong{color:var(--ink)}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--tint);color:var(--navy);font-weight:600;font-size:14px;border-radius:999px;padding:6px 14px}
+.index{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--ink)}
+.index li{display:grid;grid-template-columns:80px minmax(0,1.1fr) minmax(0,1.4fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.index li:hover{background:linear-gradient(90deg,var(--mist),transparent)}
+.index .n{font-size:13px;color:var(--gray);padding-top:6px;font-variant-numeric:tabular-nums}
+.index h3{font-size:clamp(22px,2vw,28px);font-weight:400}
+.index p{color:var(--ink-2)}
+.also{margin-top:24px;font-size:15px;color:var(--ink-2)}
+.scope-note{margin-top:40px;padding:24px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--gray);max-width:860px}
+.scope-note strong{color:var(--ink);font-weight:500}
 
 /* proceso */
-.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
-.timeline::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:2px;background:linear-gradient(90deg,var(--blue),var(--blue-light))}
-.step{position:relative;display:flex;flex-direction:column;gap:10px}
-.step .n{width:48px;height:48px;border-radius:999px;background:var(--blue);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;box-shadow:0 0 0 6px var(--bg)}
-.step h3{font-size:18px;margin-top:8px}
-.step p{color:var(--muted);font-size:15px}
-.step .res{font-size:14px;color:var(--ink);background:var(--white);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px}
-.step .res b{color:var(--blue)}
-.plazo{margin-top:28px;font-size:15px;color:var(--muted);background:var(--white);border-left:4px solid var(--blue);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 18px}
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.steps li{border-top:1px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.steps .n{font-family:'Inter Tight',sans-serif;font-weight:300;font-size:44px;line-height:1;color:var(--ink)}
+.steps h3{font-size:20px;font-weight:400;margin-top:12px}
+.steps p{font-size:15px;color:var(--ink-2)}
+.steps .res{font-size:14px;color:var(--gray);margin-top:auto;padding-top:10px}
+.plazo{margin-top:40px;font-size:15px;color:var(--gray);max-width:760px}
 
 /* precios */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
-.plan{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;display:flex;flex-direction:column;gap:18px}
-.plan h3{font-size:22px}
-.plan .for{color:var(--muted);font-size:15px;min-height:48px}
-.price{display:flex;flex-direction:column;gap:2px}
-.price .from{font-size:13px;font-weight:600;color:var(--muted)}
-.price .amount{font-size:36px;font-weight:800;letter-spacing:-0.02em;line-height:1.1}
-.price .tax{font-size:14px;color:var(--muted)}
-.time{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;background:var(--tint);color:var(--navy);border-radius:999px;padding:6px 12px}
-.plan ul{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px;font-size:15px}
-.plan li{display:flex;gap:10px;align-items:flex-start}
-.plan li svg{flex:none;margin-top:3px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--ink)}
+.plan{padding:28px 32px 32px 0;display:flex;flex-direction:column;gap:18px;position:relative}
+.plan + .plan{padding-left:32px;border-left:1px solid var(--line)}
+.plan.featured::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--accent)}
+.plan .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500;min-height:18px}
+.plan h3{font-size:clamp(24px,2.2vw,30px);font-weight:400}
+.plan .for{color:var(--ink-2);font-size:15px;min-height:50px}
+.price .from{font-size:13px;color:var(--gray)}
+.price .amount{display:block;font-family:'Inter Tight',sans-serif;font-weight:300;font-size:clamp(32px,3vw,44px);letter-spacing:-0.03em;line-height:1.1;white-space:nowrap}
+.price .tax{font-size:13px;color:var(--gray)}
+.time{font-size:14px;color:var(--ink-2)}
+.plan ul{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-2)}
+.plan li{padding-left:18px;position:relative}
+.plan li::before{content:"—";position:absolute;left:0;color:var(--gray)}
 .plan .btn{margin-top:auto;width:100%}
-.plan.featured{background:var(--navy);border-color:var(--navy);color:var(--white);box-shadow:0 30px 60px -30px rgba(11,35,64,.6);position:relative}
-.plan.featured .for,.plan.featured .price .from,.plan.featured .price .tax{color:var(--soft)}
-.plan.featured ul{border-color:var(--line-dark)}
-.plan.featured .time{background:var(--navy-2);color:var(--white)}
-.plan.featured .tag{position:absolute;top:-14px;left:32px;background:var(--blue);color:var(--white);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 14px}
-.plan.featured .btn-primary{width:100%;justify-content:space-between}
-.table-card{margin-top:24px;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px}
-.table-card h3{font-size:22px;margin-bottom:6px}
-.table-card > p{color:var(--muted);font-size:15px;margin-bottom:18px}
-.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:var(--r-sm)}
-table{width:100%;min-width:620px;border-collapse:collapse;font-size:16px}
-th,td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--border)}
-thead th{background:var(--bg);font-size:14px;font-weight:700;color:var(--ink)}
-tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
-tbody th{font-weight:600;position:sticky;left:0;background:var(--white)}
-thead th:first-child{position:sticky;left:0}
-.col-featured{background:var(--tint);font-weight:700}
-thead .col-featured{background:#DCE8FC}
-.conditions{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--muted)}
-.conditions li{display:flex;gap:10px}
-.conditions li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--blue);margin-top:10px}
-.scroll-hint{display:none;font-size:13px;color:var(--muted);margin-top:8px}
+.table-wrap{margin-top:72px}
+.table-wrap h3{font-size:clamp(22px,2vw,28px);font-weight:400}
+.table-wrap > p{margin-top:8px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:24px}
+table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
+th,td{padding:16px 16px 16px 0;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+thead th{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);border-bottom:1px solid var(--ink)}
+tbody th{font-weight:500;position:sticky;left:0;background:var(--paper)}
+.col-featured{color:var(--accent);font-weight:500}
+.conditions{list-style:none;margin:20px 0 0;padding:0;font-size:14px;color:var(--gray);display:flex;flex-direction:column;gap:4px}
+.scroll-hint{display:none;font-size:13px;color:var(--gray);margin-top:8px}
 
 /* faq */
-.faq{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.faq details{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);transition:border-color var(--t-fast) var(--ease)}
-.faq details[open]{border-color:#C3CFDE}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:700;font-size:17px;min-height:64px}
+.faq{margin-top:40px;border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-family:'Inter Tight',sans-serif;font-size:clamp(18px,1.6vw,22px);font-weight:400;min-height:64px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary .plus{flex:none;width:32px;height:32px;border-radius:999px;background:var(--tint);position:relative;transition:transform var(--t-med) var(--ease),background var(--t-fast) var(--ease)}
-.faq summary .plus::before,.faq summary .plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--blue);transform:translate(-50%,-50%)}
-.faq summary .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
-.faq details[open] .plus{transform:rotate(45deg);background:var(--blue)}
-.faq details[open] .plus::before,.faq details[open] .plus::after{background:var(--white)}
-.faq .answer{padding:0 24px 22px;color:var(--muted);font-size:16px}
-.faq details[open] .answer{animation:fadeDown var(--t-med) var(--ease)}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.faq .plus{flex:none;width:16px;height:16px;position:relative;transition:transform .35s var(--ease)}
+.faq .plus::before,.faq .plus::after{content:"";position:absolute;left:0;top:50%;width:16px;height:1px;background:var(--ink)}
+.faq .plus::after{transform:rotate(90deg)}
+.faq details[open] .plus{transform:rotate(45deg)}
+.faq .answer{padding:0 0 28px;color:var(--ink-2);max-width:760px}
+.faq details[open] .answer{animation:fade .35s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
 /* contacto */
-.contact{margin-top:104px;padding:0 24px}
-.contact-box{max-width:var(--wrap);margin:0 auto;background:var(--navy);color:var(--white);border-radius:32px;padding:56px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
-.contact-copy{display:flex;flex-direction:column;gap:18px}
-.contact-copy h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;text-transform:uppercase;line-height:1.05}
-.contact-copy h2 em{font-style:normal;color:var(--blue-light)}
-.contact-copy p{color:var(--soft);font-size:17px}
-.privacy{display:flex;gap:10px;font-size:14px;color:var(--soft);border-top:1px solid var(--line-dark);padding-top:16px;margin-top:6px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
-.field{display:flex;flex-direction:column;gap:6px}
+.contact{padding:clamp(88px,11vw,160px) 0 clamp(64px,8vw,120px)}
+.contact h2{font-size:clamp(40px,6vw,88px);max-width:1000px}
+.contact h2 em{font-style:normal;color:var(--gray)}
+.contact-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-top:clamp(48px,6vw,80px)}
+.contact-copy{grid-column:1/5;display:flex;flex-direction:column;gap:20px}
+.contact-copy p{color:var(--ink-2)}
+.privacy{font-size:14px;color:var(--gray);border-top:1px solid var(--line);padding-top:16px}
+form{grid-column:6/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;align-content:start}
+.field{display:flex;flex-direction:column;gap:4px}
 .field.full{grid-column:1/-1}
-label{font-size:14px;font-weight:600;color:#E4ECF6}
-label .opt{font-weight:400;color:var(--soft)}
-input,select,textarea{font:inherit;font-size:16px;color:var(--white);background:var(--navy-2);border:1px solid var(--line-dark);border-radius:var(--r-sm);padding:13px 14px;min-height:48px;width:100%;transition:border-color var(--t-fast) var(--ease)}
-input::placeholder,textarea::placeholder{color:#8EA3C0}
-input:focus,select:focus,textarea:focus{border-color:var(--blue-light);outline:none;box-shadow:0 0 0 3px rgba(143,180,245,.35)}
-textarea{resize:vertical;min-height:110px}
-.field.invalid input,.field.invalid textarea{border-color:#FF8A8A}
-.err{font-size:13px;color:#FFB3B3;min-height:0}
-.more{grid-column:1/-1;border:1px solid var(--line-dark);border-radius:var(--r-md);padding:4px 16px}
-.more summary{cursor:pointer;list-style:none;font-weight:600;font-size:15px;color:#E4ECF6;padding:12px 0;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+label .opt{text-transform:none;letter-spacing:0}
+input,select,textarea{font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #C9CED5;border-radius:0;padding:10px 0;min-height:48px;width:100%;transition:border-color .2s}
+select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--gray) 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--gray) 50%) right 0 center/6px 6px no-repeat}
+input::placeholder,textarea::placeholder{color:#A5ACB5}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--ink)}
+textarea{resize:vertical;min-height:96px}
+.field.invalid input,.field.invalid textarea{border-bottom-color:#C62828}
+.err{font-size:13px;color:#C62828}
+.more{grid-column:1/-1;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.more summary{cursor:pointer;list-style:none;font-size:15px;padding:14px 0;display:flex;justify-content:space-between;align-items:center;min-height:48px}
 .more summary::-webkit-details-marker{display:none}
-.more summary::after{content:"+";font-size:20px;color:var(--blue-light);transition:transform var(--t-med) var(--ease)}
+.more summary .small{margin-right:auto}
+.more summary::after{content:"+";font-size:20px;font-weight:300;transition:transform .3s var(--ease)}
 .more[open] summary::after{transform:rotate(45deg)}
-.more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:4px 0 16px}
-form .btn-primary{grid-column:1/-1;justify-content:space-between;font-size:16px;min-height:56px}
-.status{grid-column:1/-1;font-size:15px;color:var(--soft)}
-.status.ok{color:#A8E6BF}
+.more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:4px 0 22px}
+form .btn{grid-column:1/-1;min-height:60px;font-size:16px}
+.status{grid-column:1/-1;font-size:14px;color:var(--gray)}
+.status.ok{color:var(--green)}
 
-/* footer */
-footer{padding:56px 0 40px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px}
-footer a{font-weight:600;text-decoration:none;color:var(--ink)}
+/* pie */
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:13px;color:var(--gray)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--ink);text-decoration:none}
 
-/* aparición al hacer scroll */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease)}
+/* aparición */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 .no-js .reveal{opacity:1;transform:none}
 
 /* responsive */
-@media (max-width:1100px){
-  .deliv{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1024px){
+  .nav ul{display:none}
+  .sec-label,.sec-body,.about .portrait,.about .bio,.about .wide,.contact-copy,form{grid-column:1/-1}
+  .sec-label{padding:0 0 20px}
+  .about .portrait{max-width:420px}
+  .contact-copy{margin-bottom:48px}
 }
-@media (max-width:960px){
-  .hero-grid,.compare,.pro-grid,.contact-box{grid-template-columns:minmax(0,1fr)}
-  .hero-grid{gap:36px;padding:44px 0 64px}
-  .cards-3,.plans{grid-template-columns:minmax(0,1fr)}
-  .plan .for{min-height:0}
+@media (max-width:860px){
+  .cols-3,.compare-notes,.steps{grid-template-columns:minmax(0,1fr);gap:32px}
+  .plans{grid-template-columns:minmax(0,1fr)}
+  .plan,.plan + .plan{padding:28px 0 32px;border-left:0}
+  .plan + .plan{border-top:1px solid var(--line)}
   .plan.featured{order:-1}
-  .timeline{grid-template-columns:minmax(0,1fr);gap:28px}
-  .timeline::before{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto;background:linear-gradient(180deg,var(--blue),var(--blue-light))}
-  .step{padding-left:68px}
-  .step .n{position:absolute;left:0;top:0}
-  .step h3{margin-top:10px}
-  .contact-box{padding:36px 24px;border-radius:24px}
+  .plan .for{min-height:0}
+  .index li{grid-template-columns:48px minmax(0,1fr);gap:8px 16px}
+  .index li p{grid-column:2}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts div{padding:16px 0;border-bottom:1px solid var(--line)}
+  .hero-foot{grid-template-columns:minmax(0,1fr)}
   .scroll-hint{display:block}
 }
-@media (max-width:640px){
-  .section{padding-top:80px}
-  .pro{margin-top:80px;padding:72px 0}
-  .contact{margin-top:80px;padding:0 12px}
-  .nav-links a:not(.btn){display:none}
-  .hero h1{font-size:clamp(32px,9vw,40px)}
-  .hero-sub{font-size:16px}
-  .hero-ctas .btn{width:100%;justify-content:space-between}
-  .hero-ctas .btn-ghost{justify-content:center}
-  .deliv,.cred,.more-grid{grid-template-columns:minmax(0,1fr)}
-  form{grid-template-columns:minmax(0,1fr)}
-  .card,.plan,.table-card,.compare{padding:22px}
-  .tabs{display:flex}
-  .tab{flex:1;justify-content:center}
+@media (max-width:600px){
+  form,.more-grid{grid-template-columns:minmax(0,1fr)}
+  .defs div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .switch{gap:20px}
+  .tab{font-size:14px}
+  .hero-actions .btn{width:100%}
+  .caption{flex-direction:column;gap:4px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:0ms!important;animation-duration:0ms!important}
   .reveal{opacity:1;transform:none}
 }
-
-/* Ajustes para el nuevo contenido, conservando la composición original. */
-.btn-primary,.nav-links .btn{padding:12px 24px}
-.hero h1{font-size:clamp(36px,4.1vw,54px)}
-.tabs{display:flex;width:100%;border-radius:18px}
-.tab{flex:1;justify-content:center;padding:10px 12px;font-size:14px;line-height:1.4;border-radius:14px}
-.tab .dot{flex:none}
-.stage{aspect-ratio:16/9}
-.stage img{object-fit:contain}
-.legend{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
-.legend li{display:flex;align-items:center;gap:8px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
-.scope-note{margin-top:24px;padding:22px 24px;border-left:4px solid var(--blue);background:var(--tint);border-radius:0 12px 12px 0;color:var(--muted)}
-.scope-note strong{color:var(--ink)}
-@media(max-width:520px){.tab{font-size:14px;padding:10px 8px;gap:6px}.stage .badge{font-size:12px;padding:4px 9px;left:8px;top:8px}.compare{padding:16px}.stage{margin-inline:-8px}.legend{font-size:14px}}
 </style>
 </head>
 <body class="no-js">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
-<div class="topbar">
+<header class="nav" id="nav">
   <div class="wrap">
-    <span>Arquitectura para la planificación y crecimiento de plantas farmacéuticas</span>
-    <a href="https://wa.me/5493804376661" target="_blank" rel="noopener" data-track="whatsapp_click" data-track-label="topbar">WhatsApp +54 380 437-6661</a>
-  </div>
-</div>
-
-<header class="hero">
-  <div class="wrap">
-    <nav class="nav" aria-label="Principal">
-      <a class="brand" href="#inicio">
-        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2F6FED"/><path d="M7 16V8l5 5 5-5v8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Menber Arquitectos
-      </a>
-      <div class="nav-links">
-        <a href="#layout-crecimiento">Layout y crecimiento</a>
-        <a href="#entregables">Entregables</a>
-        <a href="#proceso">Proceso</a>
-        <a href="#precios">Precios</a>
-        <a href="#preguntas">Preguntas</a>
-        <a class="btn btn-primary" href="#contacto" data-track="cta_primary_click" data-track-label="nav">Planificar crecimiento</a>
-      </div>
+    <a class="brand" href="#inicio">MENBER <span>ARQUITECTOS</span></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#enfoque">Enfoque</a></li>
+        <li><a href="#layout-crecimiento">Layout</a></li>
+        <li><a href="#entregables">Entregables</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+      </ul>
     </nav>
-
-    <section id="inicio" class="hero-grid" aria-labelledby="titulo">
-      <div class="hero-copy">
-        <h1 id="titulo">Planificá el crecimiento de tu <em>planta farmacéutica.</em></h1>
-        <p class="hero-sub">Diseñamos el layout y definimos una estrategia de crecimiento: qué reorganizar, dónde ampliar y en qué etapas avanzar antes de invertir en obra.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#contacto" data-track="cta_primary_click" data-track-label="hero">Planificar el crecimiento</a>
-          <a class="btn btn-ghost" href="#proceso">Ver cómo trabajamos</a>
-        </div>
-        <ul class="trust" aria-label="Características del servicio">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Diagnóstico en 2–3 semanas</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Metodología BIM</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="2" aria-hidden="true"><path d="M4 18h6V8h10"/><path d="M17 5l3 3-3 3"/></svg>Layout y crecimiento por etapas</li>
-        </ul>
-      </div>
-      <div class="hero-media">
-        <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/poster-hero.jpg" width="1280" height="720" aria-label="Animación axonométrica: una planta farmacéutica se construye, se organiza en salas y se desarma en loop">
-          <source src="assets/planta.webm" type="video/webm">
-          <source src="assets/planta.mp4" type="video/mp4">
-        </video>
-        <span class="media-tag">Animación conceptual</span>
-      </div>
-    </section>
+    <a class="cta" href="#contacto" data-track="cta_primary_click" data-track-label="nav">Contacto</a>
   </div>
 </header>
 
 <main id="contenido">
 
-  <section class="section wrap" aria-labelledby="t-beneficios">
-    <div class="section-head reveal">
-      <span class="eyebrow">Entender, reorganizar y ampliar</span>
-      <h2 id="t-beneficios">Tres preguntas para planificar el crecimiento de tu planta</h2>
-    </div>
-    <div class="cards-3">
-      <article class="card reveal">
-        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg></div>
-        <span class="num">01</span>
-        <h3>¿Qué capacidad tiene mi planta actual?</h3>
-        <p>Identificamos superficies disponibles, ocupación, restricciones físicas y relaciones entre sectores para entender qué puede alojar tu planta y qué limita su crecimiento.</p>
-      </article>
-      <article class="card reveal">
-        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 14v6M14 17h6"/></svg></div>
-        <span class="num">02</span>
-        <h3>¿Cómo debería reorganizarla?</h3>
-        <p>Desarrollamos alternativas de distribución para incorporar equipos, mejorar relaciones funcionales y preparar nuevas áreas productivas.</p>
-      </article>
-      <article class="card dark reveal">
-        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
-        <span class="num">03</span>
-        <h3>¿Cómo puedo crecer por etapas?</h3>
-        <p>Definimos prioridades, nuevas superficies y conexiones con la planta existente, considerando la continuidad operativa y posibles expansiones futuras.</p>
-      </article>
+  <section id="inicio" class="hero" aria-labelledby="titulo">
+    <div class="wrap">
+      <span class="label">Arquitectura para plantas farmacéuticas</span>
+      <h1 id="titulo">Planificá el crecimiento de tu planta <em>antes de invertir en obra.</em></h1>
+      <div class="hero-foot">
+        <p class="lead">Diseñamos el layout y definimos una estrategia de crecimiento: qué reorganizar, dónde ampliar y en qué etapas avanzar.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#contacto" data-track="cta_primary_click" data-track-label="hero">Planificar el crecimiento <span class="arr" aria-hidden="true">→</span></a>
+          <a class="link" href="#proceso">Cómo trabajamos <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="layout-crecimiento" class="section wrap" aria-labelledby="t-compare">
-    <span id="antes-despues" aria-hidden="true"></span>
-    <div class="section-head reveal">
-      <span class="eyebrow">Layout y estrategia de crecimiento</span>
-      <h2 id="t-compare">Tu planta necesita un layout que funcione hoy y permita crecer mañana.</h2>
-      <p>Analizamos la distribución existente, las necesidades productivas y las posibilidades de ampliación para definir una estrategia de crecimiento antes de invertir en obra.</p>
-    </div>
-    <div class="compare reveal">
-      <div>
-        <div class="tabs" role="tablist" aria-label="Comparar escenarios de crecimiento">
-          <button class="tab" role="tab" id="tab-antes" aria-selected="true" aria-controls="panel-compare" data-view="antes"><span class="dot" style="background:#76818e" aria-hidden="true"></span>Situación actual</button>
-          <button class="tab" role="tab" id="tab-despues" aria-selected="false" aria-controls="panel-compare" data-view="despues" tabindex="-1"><span class="dot" style="background:var(--green)" aria-hidden="true"></span>Propuesta de crecimiento</button>
-        </div>
-        <div class="stage" id="panel-compare" role="tabpanel" aria-labelledby="tab-antes" tabindex="0">
-          <span class="badge" id="stage-badge" style="background:#667381">Situación actual</span>
-          <img id="img-antes" src="assets/situacion-actual.jpg" width="1536" height="1024" loading="lazy" alt="Axonometría conceptual de la planta existente: salas ocupadas con equipos, circulaciones y espacio exterior todavía sin desarrollar.">
-          <img id="img-despues" src="assets/propuesta-crecimiento.jpg" width="1536" height="1024" loading="lazy" hidden aria-hidden="true" alt="Axonometría conceptual: sectores conservados en gris, layout reorganizado en azul y ampliación conectada en verde; una huella discontinua reserva una futura etapa.">
-        </div>
-        <ul class="legend" aria-label="Referencias del esquema">
-          <li><i style="background:#a7afb7"></i>Existente que se conserva</li>
-          <li><i style="background:#75a8d2"></i>Sectores que se reorganizan</li>
-          <li><i style="background:#8bc5a0"></i>Nuevas superficies y etapas</li>
-        </ul>
+  <div class="wrap">
+    <figure class="figure reveal">
+      <div class="frame hero-media">
+        <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/poster-hero.jpg" width="1280" height="720" aria-label="Animación axonométrica: una planta farmacéutica se construye, se organiza en salas y se desarma en loop">
+          <source src="assets/planta.webm" type="video/webm">
+          <source src="assets/planta.mp4" type="video/mp4">
+        </video>
       </div>
-      <div class="compare-copy">
-        <h3>Una planta, un horizonte de crecimiento</h3>
-        <div class="state"><span class="bar" style="background:#76818e"></span><p><strong>Situación actual</strong>Sectores ocupados, recorridos existentes y restricciones para incorporar nuevos equipos o procesos.</p></div>
-        <div class="state"><span class="bar" style="background:var(--blue)"></span><p><strong>Reorganizar primero</strong>Redistribuir áreas y equipos, mejorar conexiones y preparar el layout para nuevas necesidades.</p></div>
-        <div class="state"><span class="bar" style="background:var(--green)"></span><p><strong>Ampliar por etapas</strong>Conectar nuevas superficies y reservar espacio para una siguiente expansión, según prioridades y continuidad operativa.</p></div>
+      <figcaption class="caption"><span>Fig. 01 — Construcción de una planta, de la plataforma a las salas</span><span>Animación conceptual</span></figcaption>
+    </figure>
+    <dl class="facts reveal">
+      <div><dt>Diagnóstico</dt><dd>2–3 semanas</dd></div>
+      <div><dt>Metodología</dt><dd>BIM · Autodesk Revit</dd></div>
+      <div><dt>Resultado</dt><dd>Layout y crecimiento por etapas</dd></div>
+    </dl>
+  </div>
+
+  <section id="enfoque" class="section" aria-labelledby="t-beneficios">
+    <div class="wrap">
+      <p class="statement reveal" id="t-beneficios">Planificamos plantas para <a href="#layout-crecimiento">entender</a><span class="dim">,</span> <a href="#layout-crecimiento">reorganizar</a> <span class="dim">y</span> <a href="#entregables">crecer</a><span class="dim">.</span></p>
+      <div class="cols-3">
+        <article class="col reveal"><span class="n">01</span><h3>¿Qué capacidad tiene mi planta actual?</h3><p>Identificamos superficies disponibles, ocupación, restricciones físicas y relaciones entre sectores para entender qué puede alojar tu planta y qué limita su crecimiento.</p></article>
+        <article class="col reveal"><span class="n">02</span><h3>¿Cómo debería reorganizarla?</h3><p>Desarrollamos alternativas de distribución para incorporar equipos, mejorar relaciones funcionales y preparar nuevas áreas productivas.</p></article>
+        <article class="col reveal"><span class="n">03</span><h3>¿Cómo puedo crecer por etapas?</h3><p>Definimos prioridades, nuevas superficies y conexiones con la planta existente, considerando la continuidad operativa y posibles expansiones futuras.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="layout-crecimiento" class="section" aria-labelledby="t-compare">
+    <span id="antes-despues" aria-hidden="true"></span>
+    <div class="wrap sec-grid">
+      <div class="sec-label"><span class="label">Layout y crecimiento</span></div>
+      <div class="sec-body">
+        <h2 id="t-compare" class="reveal">Un layout que funcione hoy y permita crecer mañana.</h2>
+        <p class="lead reveal">Analizamos la distribución existente, las necesidades productivas y las posibilidades de ampliación para definir una estrategia antes de invertir en obra.</p>
+        <div class="reveal">
+          <div class="switch" role="tablist" aria-label="Comparar escenarios de crecimiento">
+            <button class="tab" role="tab" id="tab-antes" aria-selected="true" aria-controls="panel-compare" data-view="antes"><span class="dot" style="background:var(--status)" aria-hidden="true"></span>Situación actual</button>
+            <button class="tab" role="tab" id="tab-despues" aria-selected="false" aria-controls="panel-compare" data-view="despues" tabindex="-1"><span class="dot" style="background:var(--green)" aria-hidden="true"></span>Propuesta de crecimiento</button>
+          </div>
+          <div class="stage" id="panel-compare" role="tabpanel" aria-labelledby="tab-antes" tabindex="0">
+            <span class="badge" id="stage-badge">Situación actual</span>
+            <img id="img-antes" src="assets/situacion-actual.jpg" width="1536" height="1024" loading="lazy" alt="Axonometría conceptual de la planta existente: salas ocupadas con equipos, circulaciones y espacio exterior todavía sin desarrollar.">
+            <img id="img-despues" src="assets/propuesta-crecimiento.jpg" width="1536" height="1024" loading="lazy" hidden aria-hidden="true" alt="Axonometría conceptual: sectores conservados en gris, layout reorganizado en azul y ampliación conectada en verde; una huella discontinua reserva una futura etapa.">
+          </div>
+          <p class="caption"><span>Fig. 02 — Situación actual y propuesta de crecimiento</span><span>Esquema conceptual</span></p>
+        </div>
+        <div class="compare-notes">
+          <div class="reveal"><strong><i style="background:#a7afb7"></i>Existente que se conserva</strong><p>Sectores ocupados, recorridos existentes y restricciones para incorporar nuevos equipos o procesos.</p></div>
+          <div class="reveal"><strong><i style="background:#75a8d2"></i>Reorganizar primero</strong><p>Redistribuir áreas y equipos, mejorar conexiones y preparar el layout para nuevas necesidades.</p></div>
+          <div class="reveal"><strong><i style="background:#8bc5a0"></i>Ampliar por etapas</strong><p>Conectar nuevas superficies y reservar espacio para una siguiente expansión, según prioridades y continuidad operativa.</p></div>
+        </div>
         <p class="note">Esquema conceptual ilustrativo. No corresponde a un proyecto de cliente ni a un layout validado. Las superficies, etapas y conexiones se definen para cada planta.</p>
       </div>
     </div>
   </section>
 
-  <section class="pro" aria-labelledby="t-pro">
-    <div class="wrap pro-grid">
-      <figure class="pro-visual reveal" style="margin:0">
-        <img src="assets/analisis-recorridos.png" width="693" height="609" loading="lazy" alt="Esquema isométrico conceptual de una planta con los recorridos de personas, muestras, insumos y residuos marcados por colores, y los nodos de cruce entre ellos.">
-        <figcaption>Análisis de salas y recorridos</figcaption>
-      </figure>
-      <div class="pro-copy reveal">
-        <span class="eyebrow">Quién lo hace</span>
-        <h2 id="t-pro">Layout y planificación industrial con foco farmacéutico</h2>
-        <div class="person"><img src="assets/saul-menem.jpg" width="400" height="400" alt="Saúl Menem, arquitecto" loading="lazy"><div><strong>Arq. Saúl Menem</strong><span>Arquitecto · CAPBA N° 35024 · CPAU</span></div></div>
+  <section class="section" aria-labelledby="t-pro">
+    <div class="wrap about">
+      <div class="sec-label" style="grid-column:1/4"><span class="label">Quién lo hace</span></div>
+      <div class="sec-body" style="grid-column:4/13"><h2 id="t-pro" class="reveal" style="font-size:clamp(32px,4.2vw,58px)">Layout y planificación industrial con foco farmacéutico.</h2></div>
+      <figure class="portrait reveal" style="margin:0"><img src="assets/saul-menem.jpg" width="400" height="400" alt="Saúl Menem, arquitecto" loading="lazy"></figure>
+      <div class="bio reveal">
+        <div>
+          <h3>Arq. Saúl Menem</h3>
+          <p class="small" style="margin-top:6px">Arquitecto · CAPBA N° 35024 · CPAU</p>
+        </div>
         <p>En Menber Arquitectos analizo la planta existente y desarrollo propuestas de layout y crecimiento por etapas. Integro necesidades productivas, relaciones entre sectores y posibilidades de ampliación mediante metodología BIM.</p>
-        <dl class="cred">
+        <dl class="defs">
           <div><dt>Formación</dt><dd>Arquitecto, FADU – UBA. Posgrado en BIM, Universidad de Palermo.</dd></div>
           <div><dt>Matrículas</dt><dd>CAPBA N° 35024 y CPAU.</dd></div>
           <div><dt>Experiencia</dt><dd>Proyecto BIM de arquitectura farmacéutica y hospitalaria; coordinación BIM en proyectos de gran escala.</dd></div>
           <div><dt>Herramientas</dt><dd>Autodesk Revit (certificación Revit MEP), modelado y documentación BIM.</dd></div>
         </dl>
-        <p class="disclaimer">Trabajo con criterios de la normativa aplicable al diseño (ANMAT, SENASA, ISO 14644). Son referencias de diseño, no certificaciones del estudio.</p>
-        <div class="pro-cta">
-          <a class="btn btn-primary" href="#contacto" data-track="cta_primary_click" data-track-label="profesional">Planificar el crecimiento</a>
+        <p class="small">Trabajo con criterios de la normativa aplicable al diseño (ANMAT, SENASA, ISO 14644). Son referencias de diseño, no certificaciones del estudio.</p>
+        <a class="link" href="#contacto" data-track="cta_primary_click" data-track-label="profesional">Planificar el crecimiento <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="wide figure reveal" style="margin:0">
+        <div class="frame"><img src="assets/analisis-recorridos.png" width="693" height="609" loading="lazy" alt="Esquema isométrico conceptual de una planta con los recorridos de personas, muestras, insumos y residuos marcados por colores, y los nodos de cruce entre ellos."></div>
+        <figcaption class="caption"><span>Fig. 03 — Análisis de salas y recorridos</span><span>Esquema conceptual</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="entregables" class="section" aria-labelledby="t-deliv">
+    <div class="wrap sec-grid">
+      <div class="sec-label"><span class="label">Entregables</span></div>
+      <div class="sec-body">
+        <h2 id="t-deliv" class="reveal">Todo lo que necesitás para decidir antes de gastar en obra.</h2>
+        <ol class="index">
+          <li class="reveal"><span class="n">01</span><h3>Diagnóstico de la planta actual</h3><p>Restricciones, ocupación, superficies, circulaciones y oportunidades para incorporar nuevos usos.</p></li>
+          <li class="reveal"><span class="n">02</span><h3>Propuesta de layout</h3><p>Distribución de sectores y alternativas para ubicar equipos, integrar procesos y preparar nuevas áreas.</p></li>
+          <li class="reveal"><span class="n">03</span><h3>Alternativas de ampliación</h3><p>Escenarios de crecimiento con nuevas superficies, conexiones y condicionantes de cada opción.</p></li>
+          <li class="reveal"><span class="n">04</span><h3>Estrategia de crecimiento por etapas</h3><p>Secuencia recomendada de intervenciones, prioridades y previsiones para futuras expansiones.</p></li>
+        </ol>
+        <p class="also">El diagnóstico de crecimiento también incluye relevamiento y presentación ejecutiva.</p>
+        <p class="scope-note"><strong>Alcance estratégico, antes del proyecto ejecutivo.</strong> El diagnóstico contempla superficies, previsiones para instalaciones y equipos, y continuidad operativa. No incluye ingeniería de detalle, cálculos de instalaciones, calificaciones, validaciones ni presupuestos ejecutivos. Esas tareas requieren un alcance adicional. La capacidad productiva se evalúa junto con los responsables de procesos de la planta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" class="section" aria-labelledby="t-proceso">
+    <div class="wrap sec-grid">
+      <div class="sec-label"><span class="label">Proceso</span></div>
+      <div class="sec-body">
+        <h2 id="t-proceso" class="reveal">Del relevamiento a la estrategia de crecimiento.</h2>
+        <ol class="steps">
+          <li class="reveal"><span class="n">1</span><h3>Llamada de 20 minutos</h3><p>Definimos tus necesidades productivas, horizonte de crecimiento y prioridades.</p><p class="res">Resultado: alcance y nivel recomendado.</p></li>
+          <li class="reveal"><span class="n">2</span><h3>Visita y revisión de planos</h3><p>Relevamos ocupación, superficies, equipos, relaciones entre sectores y restricciones físicas.</p><p class="res">Resultado: relevamiento de la situación actual.</p></li>
+          <li class="reveal"><span class="n">3</span><h3>Análisis y alternativas</h3><p>Comparamos opciones de layout y ampliación, sus conexiones y las previsiones para nuevas etapas.</p><p class="res">Resultado: alternativas comparables.</p></li>
+          <li class="reveal"><span class="n">4</span><h3>Plan y presentación</h3><p>Ordenamos las intervenciones y sus prioridades, considerando la continuidad operativa.</p><p class="res">Resultado: plan de crecimiento por etapas.</p></li>
+        </ol>
+        <p class="plazo">Para el diagnóstico de crecimiento, el plazo de 2–3 semanas se cuenta desde la visita a planta y la recepción de la documentación disponible. Los entregables se ajustan al paquete contratado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios" class="section" aria-labelledby="t-precios">
+    <div class="wrap sec-grid">
+      <div class="sec-label"><span class="label">Planes y precios</span></div>
+      <div class="sec-body">
+        <h2 id="t-precios" class="reveal">Elegí el alcance según dónde estás.</h2>
+        <div class="plans" data-track-view="plans_view">
+          <article class="plan reveal">
+            <span class="tag"></span>
+            <h3>Revisión express</h3>
+            <p class="for">Para entender las principales restricciones y oportunidades del espacio existente.</p>
+            <div class="price"><span class="from">Desde</span><span class="amount">USD 800</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
+            <span class="time">1 semana</span>
+            <ul>
+              <li>Lectura de planos existentes</li>
+              <li>Una visita a planta</li>
+              <li>Cinco observaciones prioritarias y recomendaciones iniciales. No incluye propuesta de layout ni plan por etapas.</li>
+            </ul>
+            <a class="btn" href="#contacto" data-track="cta_plan_click" data-track-label="express">Consultar <span class="arr" aria-hidden="true">→</span></a>
+          </article>
+          <article class="plan featured reveal">
+            <span class="tag">Recomendado</span>
+            <h3>Diagnóstico de crecimiento</h3>
+            <p class="for">Para decidir cómo reorganizar el layout, dónde ampliar y en qué etapas avanzar.</p>
+            <div class="price"><span class="from">Desde</span><span class="amount">USD 3.000</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
+            <span class="time">2–3 semanas</span>
+            <ul>
+              <li>Los 4 entregables, relevamiento y presentación</li>
+              <li>Alternativas con superficies y etapas</li>
+              <li>Prioridades y secuencia de intervenciones</li>
+            </ul>
+            <a class="btn btn-solid" href="#contacto" data-track="cta_primary_click" data-track-label="plan_diagnostico">Planificar el crecimiento <span class="arr" aria-hidden="true">→</span></a>
+          </article>
+          <article class="plan reveal">
+            <span class="tag"></span>
+            <h3>Diagnóstico + anteproyecto</h3>
+            <p class="for">Para desarrollar a nivel de anteproyecto la alternativa de crecimiento elegida.</p>
+            <div class="price"><span class="from">Desde</span><span class="amount">USD 6.500</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
+            <span class="time">5–6 semanas</span>
+            <ul>
+              <li>Todo el diagnóstico</li>
+              <li>Desarrollo de la alternativa elegida</li>
+              <li>Modelo Revit y documentación de anteproyecto. No incluye proyecto ejecutivo.</li>
+            </ul>
+            <a class="btn" href="#contacto" data-track="cta_plan_click" data-track-label="anteproyecto">Consultar <span class="arr" aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <div class="table-wrap reveal">
+          <h3>Precio según la superficie de tu planta</h3>
+          <p class="small">Se toma la superficie cubierta de la planta que se analiza, existente o proyectada.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de precios por superficie">
+            <table>
+              <thead><tr><th scope="col">Superficie</th><th scope="col">Revisión express</th><th scope="col">Diagnóstico de crecimiento</th><th scope="col">Diagnóstico + anteproyecto</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Hasta 1.000 m²</th><td>USD 800</td><td class="col-featured">USD 3.000</td><td>USD 6.500</td></tr>
+                <tr><th scope="row">1.000 a 3.000 m²</th><td>USD 1.200</td><td class="col-featured">USD 4.500</td><td>USD 9.000</td></tr>
+                <tr><th scope="row">3.000 a 6.000 m²</th><td>USD 1.800</td><td class="col-featured">USD 6.500</td><td>USD 13.000</td></tr>
+                <tr><th scope="row">Más de 6.000 m²</th><td>A medida</td><td class="col-featured">A medida</td><td>A medida</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">Deslizá la tabla hacia los costados para ver todas las columnas.</p>
+          <ul class="conditions">
+            <li>Valores de referencia en dólares estadounidenses, más IVA.</li>
+            <li>El precio final es fijo y se confirma después de la llamada, según superficie, complejidad y cantidad de productos.</li>
+            <li>Fuera del AMBA, los viáticos se presupuestan aparte.</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="entregables" class="section wrap" aria-labelledby="t-deliv">
-    <div class="section-head reveal">
-      <span class="eyebrow">Entregables</span>
-      <h2 id="t-deliv">Todo lo que necesitás para decidir antes de gastar en obra</h2>
-    </div>
-    <div class="deliv">
-      <article class="card reveal"><span class="num">01</span><h3>Diagnóstico de la planta actual</h3><p>Restricciones, ocupación, superficies, circulaciones y oportunidades para incorporar nuevos usos.</p></article>
-      <article class="card reveal"><span class="num">02</span><h3>Propuesta de layout</h3><p>Distribución de sectores y alternativas para ubicar equipos, integrar procesos y preparar nuevas áreas.</p></article>
-      <article class="card reveal"><span class="num">03</span><h3>Alternativas de ampliación</h3><p>Escenarios de crecimiento con nuevas superficies, conexiones y condicionantes de cada opción.</p></article>
-      <article class="card dark reveal"><span class="num">04</span><h3>Estrategia de crecimiento por etapas</h3><p>Secuencia recomendada de intervenciones, prioridades y previsiones para futuras expansiones.</p></article>
-    </div>
-    <div class="complement reveal"><strong>El diagnóstico de crecimiento también incluye:</strong><span class="chip">Relevamiento</span><span class="chip">Presentación ejecutiva</span></div>
-    <p class="scope-note reveal"><strong>Alcance estratégico, antes del proyecto ejecutivo.</strong> El diagnóstico contempla superficies, previsiones para instalaciones y equipos, y continuidad operativa. No incluye ingeniería de detalle, cálculos de instalaciones, calificaciones, validaciones ni presupuestos ejecutivos. Esas tareas requieren un alcance adicional. La capacidad productiva se evalúa junto con los responsables de procesos de la planta.</p>
-  </section>
-
-  <section id="proceso" class="section wrap" aria-labelledby="t-proceso">
-    <div class="section-head reveal">
-      <span class="eyebrow">Cómo trabajamos</span>
-      <h2 id="t-proceso">Del relevamiento a la estrategia de crecimiento</h2>
-    </div>
-    <ol class="timeline">
-      <li class="step reveal"><span class="n">1</span><h3>Llamada de 20 minutos</h3><p>Definimos tus necesidades productivas, horizonte de crecimiento y prioridades.</p><p class="res"><b>Resultado:</b> alcance y nivel recomendado.</p></li>
-      <li class="step reveal"><span class="n">2</span><h3>Visita y revisión de planos</h3><p>Relevamos ocupación, superficies, equipos, relaciones entre sectores y restricciones físicas.</p><p class="res"><b>Resultado:</b> relevamiento de la situación actual.</p></li>
-      <li class="step reveal"><span class="n">3</span><h3>Análisis y alternativas</h3><p>Comparamos opciones de layout y ampliación, sus conexiones y las previsiones para nuevas etapas.</p><p class="res"><b>Resultado:</b> alternativas comparables.</p></li>
-      <li class="step reveal"><span class="n">4</span><h3>Plan y presentación</h3><p>Ordenamos las intervenciones y sus prioridades, considerando la continuidad operativa.</p><p class="res"><b>Resultado:</b> plan de crecimiento por etapas.</p></li>
-    </ol>
-    <p class="plazo reveal">Para el diagnóstico de crecimiento, el plazo de 2–3 semanas se cuenta desde la visita a planta y la recepción de la documentación disponible. Los entregables se ajustan al paquete contratado.</p>
-  </section>
-
-  <section id="precios" class="section wrap" aria-labelledby="t-precios">
-    <div class="section-head reveal">
-      <span class="eyebrow">Planes y precios</span>
-      <h2 id="t-precios">Elegí el alcance según dónde estás</h2>
-    </div>
-    <div class="plans" data-track-view="plans_view">
-      <article class="plan reveal">
-        <h3>Revisión express</h3>
-        <p class="for">Para entender las principales restricciones y oportunidades del espacio existente.</p>
-        <div class="price"><span class="from">Desde</span><span class="amount">USD 800</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
-        <span class="time">1 semana</span>
-        <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Lectura de planos existentes</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Una visita a planta</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Cinco observaciones prioritarias y recomendaciones iniciales. No incluye propuesta de layout ni plan por etapas.</li>
-        </ul>
-        <a class="btn btn-outline" href="#contacto" data-track="cta_plan_click" data-track-label="express">Consultar</a>
-      </article>
-      <article class="plan featured reveal">
-        <span class="tag">Recomendado</span>
-        <h3>Diagnóstico de crecimiento</h3>
-        <p class="for">Para decidir cómo reorganizar el layout, dónde ampliar y en qué etapas avanzar.</p>
-        <div class="price"><span class="from">Desde</span><span class="amount">USD 3.000</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
-        <span class="time">2–3 semanas</span>
-        <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Los 4 entregables, relevamiento y presentación</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Alternativas con superficies y etapas</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Prioridades y secuencia de intervenciones</li>
-        </ul>
-        <a class="btn btn-primary" href="#contacto" data-track="cta_primary_click" data-track-label="plan_diagnostico">Planificar el crecimiento</a>
-      </article>
-      <article class="plan reveal">
-        <h3>Diagnóstico + anteproyecto</h3>
-        <p class="for">Para desarrollar a nivel de anteproyecto la alternativa de crecimiento elegida.</p>
-        <div class="price"><span class="from">Desde</span><span class="amount">USD 6.500</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
-        <span class="time">5–6 semanas</span>
-        <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Todo el diagnóstico</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Desarrollo de la alternativa elegida</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Modelo Revit y documentación de anteproyecto. No incluye proyecto ejecutivo.</li>
-        </ul>
-        <a class="btn btn-outline" href="#contacto" data-track="cta_plan_click" data-track-label="anteproyecto">Consultar</a>
-      </article>
-    </div>
-
-    <div class="table-card reveal">
-      <h3>Precio según la superficie de tu planta</h3>
-      <p>Se toma la superficie cubierta de la planta que se analiza, existente o proyectada.</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de precios por superficie">
-        <table>
-          <thead><tr><th scope="col">Superficie de planta</th><th scope="col">Revisión express</th><th scope="col" class="col-featured">Diagnóstico de crecimiento</th><th scope="col">Diagnóstico + anteproyecto</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Hasta 1.000 m²</th><td>USD 800</td><td class="col-featured">USD 3.000</td><td>USD 6.500</td></tr>
-            <tr><th scope="row">1.000 a 3.000 m²</th><td>USD 1.200</td><td class="col-featured">USD 4.500</td><td>USD 9.000</td></tr>
-            <tr><th scope="row">3.000 a 6.000 m²</th><td>USD 1.800</td><td class="col-featured">USD 6.500</td><td>USD 13.000</td></tr>
-            <tr><th scope="row">Más de 6.000 m²</th><td>A medida</td><td class="col-featured">A medida</td><td>A medida</td></tr>
-          </tbody>
-        </table>
+  <section id="preguntas" class="section" aria-labelledby="t-faq">
+    <div class="wrap sec-grid">
+      <div class="sec-label"><span class="label">Preguntas</span></div>
+      <div class="sec-body">
+        <h2 id="t-faq" class="reveal">Lo que suelen preguntarnos.</h2>
+        <div class="faq">
+          <details><summary>¿El diagnóstico garantiza la habilitación?<span class="plus" aria-hidden="true"></span></summary><p class="answer">No. La habilitación la otorga el organismo correspondiente. El diagnóstico identifica los riesgos de observación del layout según la normativa aplicable y propone alternativas para resolverlos antes de invertir.</p></details>
+          <details><summary>¿Incluye HVAC, agua o validaciones?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico contempla necesidades de espacio y conexiones para instalaciones y equipos a nivel estratégico. No incluye ingeniería de detalle de HVAC, agua u otras instalaciones, cálculos, calificaciones ni validaciones. Su desarrollo y verificación requieren especialistas y un alcance contratado por separado.</p></details>
+          <details><summary>¿Puedo contratar el diagnóstico si todavía no definí cuánto voy a ampliar?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí. Justamente el diagnóstico ayuda a definirlo: a partir de tu producción actual y esperada, evaluamos cuánta superficie y qué reorganización necesitás, y en qué etapas.</p></details>
+          <details><summary>¿Qué información necesito entregar para comenzar?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Los planos existentes (si los hay), una descripción de los productos y procesos, la producción actual y la esperada, y los plazos que manejás. Si no hay planos actualizados, se resuelven con el relevamiento.</p></details>
+          <details><summary>¿Qué diferencia hay entre diagnóstico y proyecto ejecutivo?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico define qué reorganizar, dónde ampliar y en qué etapas avanzar. El anteproyecto desarrolla la alternativa elegida a nivel preliminar. La documentación para construir, la ingeniería de detalle y los presupuestos ejecutivos requieren una contratación adicional.</p></details>
+          <details><summary>¿Trabajan fuera del AMBA?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí, trabajamos en todo el país. Fuera del AMBA, los viáticos se presupuestan aparte.</p></details>
+          <details><summary>¿Firman acuerdos de confidencialidad?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí, antes de recibir planos o visitar la planta.</p></details>
+        </div>
       </div>
-      <p class="scroll-hint">Deslizá la tabla hacia los costados para ver todas las columnas.</p>
-      <ul class="conditions">
-        <li>Valores de referencia en dólares estadounidenses, más IVA.</li>
-        <li>El precio final es fijo y se confirma después de la llamada, según superficie, complejidad y cantidad de productos.</li>
-        <li>Fuera del AMBA, los viáticos se presupuestan aparte.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="preguntas" class="section wrap" aria-labelledby="t-faq">
-    <div class="section-head reveal" style="margin-left:auto;margin-right:auto;max-width:880px">
-      <span class="eyebrow">Preguntas frecuentes</span>
-      <h2 id="t-faq">Lo que suelen preguntarnos</h2>
-    </div>
-    <div class="faq">
-      <details class="reveal"><summary>¿El diagnóstico garantiza la habilitación?<span class="plus" aria-hidden="true"></span></summary><p class="answer">No. La habilitación la otorga el organismo correspondiente. El diagnóstico identifica los riesgos de observación del layout según la normativa aplicable y propone alternativas para resolverlos antes de invertir.</p></details>
-      <details class="reveal"><summary>¿Incluye HVAC, agua o validaciones?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico contempla necesidades de espacio y conexiones para instalaciones y equipos a nivel estratégico. No incluye ingeniería de detalle de HVAC, agua u otras instalaciones, cálculos, calificaciones ni validaciones. Su desarrollo y verificación requieren especialistas y un alcance contratado por separado.</p></details>
-      <details class="reveal"><summary>¿Puedo contratar el diagnóstico si todavía no definí cuánto voy a ampliar?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí. Justamente el diagnóstico ayuda a definirlo: a partir de tu producción actual y esperada, evaluamos cuánta superficie y qué reorganización necesitás, y en qué etapas.</p></details>
-      <details class="reveal"><summary>¿Qué información necesito entregar para comenzar?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Los planos existentes (si los hay), una descripción de los productos y procesos, la producción actual y la esperada, y los plazos que manejás. Si no hay planos actualizados, se resuelven con el relevamiento.</p></details>
-      <details class="reveal"><summary>¿Qué diferencia hay entre diagnóstico y proyecto ejecutivo?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico define qué reorganizar, dónde ampliar y en qué etapas avanzar. El anteproyecto desarrolla la alternativa elegida a nivel preliminar. La documentación para construir, la ingeniería de detalle y los presupuestos ejecutivos requieren una contratación adicional.</p></details>
-      <details class="reveal"><summary>¿Trabajan fuera del AMBA?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí, trabajamos en todo el país. Fuera del AMBA, los viáticos se presupuestan aparte.</p></details>
-      <details class="reveal"><summary>¿Firman acuerdos de confidencialidad?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí, antes de recibir planos o visitar la planta.</p></details>
     </div>
   </section>
 
   <section id="contacto" class="contact" aria-labelledby="t-contacto">
-    <div class="contact-box reveal">
-      <div class="contact-copy">
-        <h2 id="t-contacto">Planifiquemos el <em>crecimiento de tu planta.</em></h2>
-        <p>Contanos qué necesitás incorporar y cómo imaginás el crecimiento de tu planta. Coordinamos una llamada de 20 minutos para definir el alcance, sin compromiso.</p>
-        <a class="btn btn-ghost" href="https://wa.me/5493804376661" target="_blank" rel="noopener" style="align-self:flex-start" data-track="whatsapp_click" data-track-label="contacto">WhatsApp +54 380 437-6661</a>
-        <p class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FB4F5" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>La información que compartas se usa solo para responder tu consulta y se trata de forma confidencial. Firmamos acuerdo de confidencialidad antes de recibir planos.</p>
+    <div class="wrap">
+      <span class="label">Contacto</span>
+      <h2 id="t-contacto" class="reveal" style="margin-top:24px">Planifiquemos el crecimiento <em>de tu planta.</em></h2>
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <p>Contanos qué necesitás incorporar y cómo imaginás el crecimiento de tu planta. Coordinamos una llamada de 20 minutos para definir el alcance, sin compromiso.</p>
+          <a class="link" href="https://wa.me/5493804376661" target="_blank" rel="noopener" style="align-self:flex-start" data-track="whatsapp_click" data-track-label="contacto">WhatsApp +54 380 437-6661 <span aria-hidden="true">↗</span></a>
+          <p class="privacy">La información que compartas se usa solo para responder tu consulta y se trata de forma confidencial. Firmamos acuerdo de confidencialidad antes de recibir planos.</p>
+        </div>
+        <form id="form-contacto" novalidate>
+          <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre"><span class="err" id="e-nombre" aria-live="polite"></span></div>
+          <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" required aria-describedby="e-empresa"><span class="err" id="e-empresa" aria-live="polite"></span></div>
+          <div class="field full"><label for="f-contacto">Email o WhatsApp</label><input id="f-contacto" name="contacto" autocomplete="email" required aria-describedby="e-contacto" placeholder="Para responderte"><span class="err" id="e-contacto" aria-live="polite"></span></div>
+          <div class="field full"><label for="f-mensaje">¿Cómo necesitás que crezca tu planta?</label><textarea id="f-mensaje" name="mensaje" rows="3" required aria-describedby="e-mensaje" placeholder="Ej.: queremos sumar una línea de envasado ahora y ampliar producción en una segunda etapa."></textarea><span class="err" id="e-mensaje" aria-live="polite"></span></div>
+          <details class="more">
+            <summary>Más datos <span class="small">&nbsp;(opcional)</span></summary>
+            <div class="more-grid">
+              <div class="field"><label for="f-rubro">Rubro</label><select id="f-rubro" name="rubro"><option value="">—</option><option>Medicamentos</option><option>Cosmética</option><option>Domisanitarios</option><option>Veterinarios</option></select></div>
+              <div class="field"><label for="f-m2">Superficie</label><select id="f-m2" name="m2"><option value="">—</option><option>Hasta 1.000 m²</option><option>1.000 a 3.000 m²</option><option>3.000 a 6.000 m²</option><option>Más de 6.000 m²</option></select></div>
+              <div class="field"><label for="f-plazo">Plazo</label><select id="f-plazo" name="plazo"><option value="">—</option><option>Menos de 6 meses</option><option>6 a 12 meses</option><option>Más de 12 meses</option></select></div>
+            </div>
+          </details>
+          <button class="btn btn-solid" type="submit">Enviar consulta por WhatsApp <span class="arr" aria-hidden="true">→</span></button>
+          <p class="status" id="form-status" role="status" aria-live="polite">Se abre WhatsApp con tu consulta ya escrita; solo tenés que enviarla.</p>
+        </form>
       </div>
-      <form id="form-contacto" novalidate>
-        <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre"><span class="err" id="e-nombre" aria-live="polite"></span></div>
-        <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" required aria-describedby="e-empresa"><span class="err" id="e-empresa" aria-live="polite"></span></div>
-        <div class="field full"><label for="f-contacto">Email o WhatsApp</label><input id="f-contacto" name="contacto" autocomplete="email" required aria-describedby="e-contacto" placeholder="para responderte"><span class="err" id="e-contacto" aria-live="polite"></span></div>
-        <div class="field full"><label for="f-mensaje">¿Cómo necesitás que crezca tu planta?</label><textarea id="f-mensaje" name="mensaje" rows="3" required aria-describedby="e-mensaje" placeholder="Ej.: queremos sumar una línea de envasado ahora y ampliar producción en una segunda etapa."></textarea><span class="err" id="e-mensaje" aria-live="polite"></span></div>
-        <details class="more">
-          <summary>Más datos <span class="opt">&nbsp;(opcional, nos ayuda a preparar la llamada)</span></summary>
-          <div class="more-grid">
-            <div class="field"><label for="f-rubro">Rubro</label><select id="f-rubro" name="rubro"><option value="">—</option><option>Medicamentos</option><option>Cosmética</option><option>Domisanitarios</option><option>Veterinarios</option></select></div>
-            <div class="field"><label for="f-m2">Superficie</label><select id="f-m2" name="m2"><option value="">—</option><option>Hasta 1.000 m²</option><option>1.000 a 3.000 m²</option><option>3.000 a 6.000 m²</option><option>Más de 6.000 m²</option></select></div>
-            <div class="field"><label for="f-plazo">Plazo</label><select id="f-plazo" name="plazo"><option value="">—</option><option>Menos de 6 meses</option><option>6 a 12 meses</option><option>Más de 12 meses</option></select></div>
-          </div>
-        </details>
-        <button class="btn btn-primary" type="submit">Enviar consulta por WhatsApp</button>
-        <p class="status" id="form-status" role="status" aria-live="polite">Se abre WhatsApp con tu consulta ya escrita; solo tenés que enviarla.</p>
-      </form>
     </div>
   </section>
 
@@ -622,6 +579,11 @@ footer a{font-weight:600;text-decoration:none;color:var(--ink)}
     if (el) track(el.getAttribute('data-track'), el.getAttribute('data-track-label'));
   });
 
+  /* Navegación: línea inferior al hacer scroll */
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
   /* Video del hero: respeta movimiento reducido */
   var video = document.getElementById('hero-video');
   if (video && reduce){ video.removeAttribute('autoplay'); video.pause(); }
@@ -640,7 +602,7 @@ footer a{font-weight:600;text-decoration:none;color:var(--ink)}
     new IntersectionObserver(function(en, obs){ if (!seen && en[0].isIntersecting){ seen = true; track('plans_view'); obs.disconnect(); } }, {threshold:0.4}).observe(plans);
   }
 
-  /* Antes / después con pestañas accesibles */
+  /* Situación actual / propuesta con pestañas accesibles */
   var tabs = document.querySelectorAll('.tab');
   var imgA = document.getElementById('img-antes'), imgD = document.getElementById('img-despues');
   var badge = document.getElementById('stage-badge'), panel = document.getElementById('panel-compare');
@@ -656,7 +618,6 @@ footer a{font-weight:600;text-decoration:none;color:var(--ink)}
     imgA.hidden = !antes; imgD.hidden = antes;
     imgA.setAttribute('aria-hidden', String(!antes)); imgD.setAttribute('aria-hidden', String(antes));
     badge.textContent = antes ? 'Situación actual' : 'Propuesta de crecimiento';
-    badge.style.background = antes ? '#667381' : 'var(--green)';
     if (!compareTracked){ compareTracked = true; track('compare_interaction'); }
   }
   tabs.forEach(function(t, i){
