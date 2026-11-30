@@ -135,7 +135,9 @@ p{margin:0}
 .pro{background:var(--white);margin-top:104px;padding:96px 0}
 .pro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 .pro-visual{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);background:#F6F5F8}
-.pro-visual img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.pro-visual{background:#FFFFFF}
+.pro-visual img{width:100%;height:auto;object-fit:contain;padding:12px}
+.pro-visual figcaption{position:static!important;display:inline-block;margin:0 0 14px 14px}
 .pro-visual figcaption{position:absolute;left:14px;bottom:14px;background:rgba(11,35,64,.86);color:var(--white);font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px}
 .pro-copy{display:flex;flex-direction:column;gap:20px}
 .pro-copy h2{font-size:clamp(28px,3.2vw,40px);font-weight:800}
@@ -430,7 +432,7 @@ footer a{font-weight:600;text-decoration:none;color:var(--ink)}
   <section class="pro" aria-labelledby="t-pro">
     <div class="wrap pro-grid">
       <figure class="pro-visual reveal" style="margin:0">
-        <img src="assets/planta-vista.jpg" width="1280" height="720" loading="lazy" alt="Vista axonométrica de salas de producción con equipos y recorridos de circulación.">
+        <img src="assets/analisis-recorridos.png" width="693" height="609" loading="lazy" alt="Esquema isométrico conceptual de una planta con los recorridos de personas, muestras, insumos y residuos marcados por colores, y los nodos de cruce entre ellos.">
         <figcaption>Análisis de salas y recorridos</figcaption>
       </figure>
       <div class="pro-copy reveal">
