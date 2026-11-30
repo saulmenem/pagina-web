@@ -142,6 +142,10 @@ p{margin:0}
 .pro-copy{display:flex;flex-direction:column;gap:20px}
 .pro-copy h2{font-size:clamp(28px,3.2vw,40px);font-weight:800}
 .pro-copy > p{color:var(--muted);font-size:17px}
+.person{display:flex;align-items:center;gap:16px}
+.person img{width:76px;height:76px;border-radius:999px;object-fit:cover;border:3px solid var(--white);box-shadow:0 0 0 2px var(--blue),0 10px 24px -12px rgba(11,35,64,.45);flex:none}
+.person strong{display:block;font-size:18px;color:var(--ink)}
+.person span{font-size:14px;color:var(--muted)}
 .cred{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
 .cred div{background:var(--bg);border-radius:var(--r-sm);padding:16px 18px}
 .cred dt{font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
@@ -438,7 +442,8 @@ footer a{font-weight:600;text-decoration:none;color:var(--ink)}
       <div class="pro-copy reveal">
         <span class="eyebrow">Quién lo hace</span>
         <h2 id="t-pro">Layout y planificación industrial con foco farmacéutico</h2>
-        <p>Soy el Arq. Saúl Menem. En Menber Arquitectos analizo la planta existente y desarrollo propuestas de layout y crecimiento por etapas. Integro necesidades productivas, relaciones entre sectores y posibilidades de ampliación mediante metodología BIM.</p>
+        <div class="person"><img src="assets/saul-menem.jpg" width="400" height="400" alt="Saúl Menem, arquitecto" loading="lazy"><div><strong>Arq. Saúl Menem</strong><span>Arquitecto · CAPBA N° 35024 · CPAU</span></div></div>
+        <p>En Menber Arquitectos analizo la planta existente y desarrollo propuestas de layout y crecimiento por etapas. Integro necesidades productivas, relaciones entre sectores y posibilidades de ampliación mediante metodología BIM.</p>
         <dl class="cred">
           <div><dt>Formación</dt><dd>Arquitecto, FADU – UBA. Posgrado en BIM, Universidad de Palermo.</dd></div>
           <div><dt>Matrículas</dt><dd>CAPBA N° 35024 y CPAU.</dd></div>
