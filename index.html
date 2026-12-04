@@ -163,7 +163,7 @@ p{margin:0}
 .plazo{margin-top:40px;font-size:15px;color:var(--gray);max-width:760px}
 
 /* precios */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--ink)}
 .plan{padding:28px 32px 32px 0;display:flex;flex-direction:column;gap:18px;position:relative}
 .plan + .plan{padding-left:32px;border-left:1px solid var(--line)}
 .plan.featured::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--accent)}
@@ -182,7 +182,7 @@ p{margin:0}
 .table-wrap h3{font-size:clamp(22px,2vw,28px);font-weight:400}
 .table-wrap > p{margin-top:8px}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:24px}
-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
+table{width:100%;min-width:0;max-width:640px;border-collapse:collapse;font-size:15px}
 th,td{padding:16px 16px 16px 0;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 thead th{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);border-bottom:1px solid var(--ink)}
 tbody th{font-weight:500;position:sticky;left:0;background:var(--paper)}
@@ -438,21 +438,8 @@ footer a{color:var(--ink);text-decoration:none}
     <div class="wrap sec-grid">
       <div class="sec-label"><span class="label">Planes y precios</span></div>
       <div class="sec-body">
-        <h2 id="t-precios" class="reveal">Elegí el alcance según dónde estás.</h2>
+        <h2 id="t-precios" class="reveal">Empezá por el diagnóstico.</h2>
         <div class="plans" data-track-view="plans_view">
-          <article class="plan reveal">
-            <span class="tag"></span>
-            <h3>Revisión express</h3>
-            <p class="for">Para entender las principales restricciones y oportunidades del espacio existente.</p>
-            <div class="price"><span class="from">Desde</span><span class="amount">USD 800</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
-            <span class="time">1 semana</span>
-            <ul>
-              <li>Lectura de planos existentes</li>
-              <li>Una visita a planta</li>
-              <li>Cinco observaciones prioritarias y recomendaciones iniciales. No incluye propuesta de layout ni plan por etapas.</li>
-            </ul>
-            <a class="btn" href="#contacto" data-track="cta_plan_click" data-track-label="express">Consultar <span class="arr" aria-hidden="true">→</span></a>
-          </article>
           <article class="plan featured reveal">
             <span class="tag">Recomendado</span>
             <h3>Diagnóstico de crecimiento</h3>
@@ -467,31 +454,31 @@ footer a{color:var(--ink);text-decoration:none}
             <a class="btn btn-solid" href="#contacto" data-track="cta_primary_click" data-track-label="plan_diagnostico">Planificar el crecimiento <span class="arr" aria-hidden="true">→</span></a>
           </article>
           <article class="plan reveal">
-            <span class="tag"></span>
-            <h3>Diagnóstico + anteproyecto</h3>
-            <p class="for">Para desarrollar a nivel de anteproyecto la alternativa de crecimiento elegida.</p>
-            <div class="price"><span class="from">Desde</span><span class="amount">USD 6.500</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
-            <span class="time">5–6 semanas</span>
+            <span class="tag">Segundo paso</span>
+            <h3>Anteproyecto</h3>
+            <p class="for">Para desarrollar a nivel de anteproyecto la alternativa de crecimiento elegida en el diagnóstico.</p>
+            <div class="price"><span class="from">Honorarios</span><span class="amount">A cotizar</span><span class="tax">según el alcance que define el diagnóstico</span></div>
+            <span class="time">Plazo según alcance</span>
             <ul>
-              <li>Todo el diagnóstico</li>
               <li>Desarrollo de la alternativa elegida</li>
-              <li>Modelo Revit y documentación de anteproyecto. No incluye proyecto ejecutivo.</li>
+              <li>Modelo Revit y documentación de anteproyecto</li>
+              <li>Si lo contratás dentro de los 60 días del diagnóstico, se descuenta lo que pagaste por el diagnóstico. No incluye proyecto ejecutivo.</li>
             </ul>
             <a class="btn" href="#contacto" data-track="cta_plan_click" data-track-label="anteproyecto">Consultar <span class="arr" aria-hidden="true">→</span></a>
           </article>
         </div>
 
         <div class="table-wrap reveal">
-          <h3>Precio según la superficie de tu planta</h3>
+          <h3>Precio del diagnóstico según la superficie de tu planta</h3>
           <p class="small">Se toma la superficie cubierta de la planta que se analiza, existente o proyectada.</p>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de precios por superficie">
             <table>
-              <thead><tr><th scope="col">Superficie</th><th scope="col">Revisión express</th><th scope="col">Diagnóstico de crecimiento</th><th scope="col">Diagnóstico + anteproyecto</th></tr></thead>
+              <thead><tr><th scope="col">Superficie de planta</th><th scope="col">Diagnóstico de crecimiento</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Hasta 1.000 m²</th><td>USD 800</td><td class="col-featured">USD 3.000</td><td>USD 6.500</td></tr>
-                <tr><th scope="row">1.000 a 3.000 m²</th><td>USD 1.200</td><td class="col-featured">USD 4.500</td><td>USD 9.000</td></tr>
-                <tr><th scope="row">3.000 a 6.000 m²</th><td>USD 1.800</td><td class="col-featured">USD 6.500</td><td>USD 13.000</td></tr>
-                <tr><th scope="row">Más de 6.000 m²</th><td>A medida</td><td class="col-featured">A medida</td><td>A medida</td></tr>
+                <tr><th scope="row">Hasta 1.000 m²</th><td class="col-featured">USD 3.000</td></tr>
+                <tr><th scope="row">1.000 a 3.000 m²</th><td class="col-featured">USD 4.500</td></tr>
+                <tr><th scope="row">3.000 a 6.000 m²</th><td class="col-featured">USD 6.500</td></tr>
+                <tr><th scope="row">Más de 6.000 m²</th><td class="col-featured">A medida</td></tr>
               </tbody>
             </table>
           </div>
