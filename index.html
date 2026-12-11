@@ -149,6 +149,11 @@ p{margin:0}
 .index .n{font-size:13px;color:var(--gray);padding-top:6px;font-variant-numeric:tabular-nums}
 .index h3{font-size:clamp(22px,2vw,28px);font-weight:400}
 .index p{color:var(--ink-2)}
+.index .sub{font-size:14px;color:var(--gray);margin-top:6px}
+.index .pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;color:var(--ink-2);font-size:15px}
+.index .pts li{display:block;padding:0 0 0 18px;border:0;position:relative}
+.index .pts li:hover{background:none}
+.index .pts li::before{content:"—";position:absolute;left:0;color:var(--gray)}
 .also{margin-top:24px;font-size:15px;color:var(--ink-2)}
 .scope-note{margin-top:40px;padding:24px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--gray);max-width:860px}
 .scope-note strong{color:var(--ink);font-weight:500}
@@ -260,7 +265,7 @@ footer a{color:var(--ink);text-decoration:none}
   .plan.featured{order:-1}
   .plan .for,.plan h3{min-height:0}
   .index li{grid-template-columns:48px minmax(0,1fr);gap:8px 16px}
-  .index li p{grid-column:2}
+  .index li p,.index .pts{grid-column:2}
   .facts{grid-template-columns:minmax(0,1fr)}
   .facts div{padding:16px 0;border-bottom:1px solid var(--line)}
   .hero-foot{grid-template-columns:minmax(0,1fr)}
@@ -405,14 +410,16 @@ footer a{color:var(--ink);text-decoration:none}
     <div class="wrap sec-grid">
       <div class="sec-label"><span class="label">Entregables</span></div>
       <div class="sec-body">
-        <h2 id="t-deliv" class="reveal">Todo lo que necesitás para decidir antes de gastar en obra.</h2>
+        <h2 id="t-deliv" class="reveal">Qué incluye el diagnóstico: todo lo que necesitás para decidir antes de gastar en obra.</h2>
         <ol class="index">
-          <li class="reveal"><span class="n">01</span><h3>Diagnóstico de la planta actual</h3><p>Restricciones, ocupación, superficies, circulaciones y oportunidades para incorporar nuevos usos.</p></li>
-          <li class="reveal"><span class="n">02</span><h3>Propuesta de layout</h3><p>Distribución de sectores y alternativas para ubicar equipos, integrar procesos y preparar nuevas áreas.</p></li>
-          <li class="reveal"><span class="n">03</span><h3>Alternativas de ampliación</h3><p>Escenarios de crecimiento con nuevas superficies, conexiones y condicionantes de cada opción.</p></li>
-          <li class="reveal"><span class="n">04</span><h3>Estrategia de crecimiento por etapas</h3><p>Secuencia recomendada de intervenciones, prioridades y previsiones para futuras expansiones.</p></li>
+          <li class="reveal"><span class="n">01</span><div><h3>Punto de partida</h3><p class="sub">Lo que ya existe.</p></div><ul class="pts"><li>Relevamiento de la planta: planos, fotos y m² por zona (producción, almacenes, laboratorios, servicios, oficinas).</li><li>Cuadro de superficies existentes, con el % que ocupa cada área.</li><li>Flujos actuales de personal, materiales y producto, y cuellos de botella.</li></ul></li>
+          <li class="reveal"><span class="n">02</span><div><h3>A dónde querés llegar</h3><p class="sub">Lo que vas a necesitar.</p></div><ul class="pts"><li>Programa de necesidades: líneas productivas, posiciones de almacén y áreas segregadas, con el crecimiento proyectado a 3, 5 y 10 años.</li><li>Cuadro de existente vs. necesario, con la diferencia en m².</li></ul></li>
+          <li class="reveal"><span class="n">03</span><div><h3>Restricciones</h3><p class="sub">Lo que condiciona cada opción.</p></div><ul class="pts"><li>Terreno: código urbano, retiros, m² edificables y posibilidad de sumar lotes linderos.</li><li>Criterios de ANMAT o SENASA según el rubro: clasificación de áreas y segregación.</li><li>Condicionantes de obra: si la producción puede parar o no mientras se construye.</li></ul></li>
+          <li class="reveal"><span class="n">04</span><div><h3>Alternativas</h3><p class="sub">Tres como máximo.</p></div><ul class="pts"><li>Ampliar en el mismo lugar, sumar terreno o mudarse.</li><li>Cada una en esquema de bloques y volumetría, sin plantas detalladas.</li><li>Ventajas y desventajas de cada una.</li></ul></li>
+          <li class="reveal"><span class="n">05</span><div><h3>Comparación en plata y tiempo</h3><p class="sub">Para decidir antes de invertir.</p></div><ul class="pts"><li>Rango orientativo de inversión y plazo por alternativa.</li><li>Qué se puede hacer por etapas y qué riesgo tiene cada una.</li><li>Lo que cuesta elegir la alternativa equivocada.</li></ul></li>
+          <li class="reveal"><span class="n">06</span><div><h3>Recomendación y hoja de ruta</h3><p class="sub">Qué hacer y en qué orden.</p></div><ul class="pts"><li>Qué alternativa conviene y por qué.</li><li>Etapas, qué decidir primero y qué proyectos siguen: anteproyecto y proyecto ejecutivo.</li></ul></li>
         </ol>
-        <p class="also">El diagnóstico de crecimiento también incluye relevamiento y presentación ejecutiva.</p>
+        <p class="also">Se entrega en una presentación ejecutiva con láminas, cuadros de superficies y esquemas de cada alternativa.</p>
         <p class="scope-note"><strong>Alcance estratégico, antes del proyecto ejecutivo.</strong> El diagnóstico contempla superficies, previsiones para instalaciones y equipos, y continuidad operativa. La ingeniería de detalle, los cálculos de instalaciones y la documentación para licitar se resuelven en el paso 3. Calificaciones y validaciones quedan fuera del alcance. La capacidad productiva se evalúa junto con los responsables de procesos de la planta.</p>
       </div>
     </div>
@@ -447,9 +454,9 @@ footer a{color:var(--ink);text-decoration:none}
             <div class="price"><span class="from">Desde</span><span class="amount">USD 3.000</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
             <span class="time">2–3 semanas</span>
             <ul>
-              <li>Los 4 entregables, relevamiento y presentación</li>
-              <li>Alternativas con superficies y etapas</li>
-              <li>Prioridades y secuencia de intervenciones</li>
+              <li>Las 6 partes, del relevamiento a la hoja de ruta</li>
+              <li>Hasta 3 alternativas comparadas en plata y tiempo</li>
+              <li>Recomendación y etapas</li>
             </ul>
             <a class="btn btn-solid" href="#contacto" data-track="cta_primary_click" data-track-label="plan_diagnostico">Planificar el crecimiento <span class="arr" aria-hidden="true">→</span></a>
           </article>
