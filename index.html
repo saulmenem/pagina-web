@@ -167,6 +167,17 @@ p{margin:0}
 .steps .res{font-size:14px;color:var(--gray);margin-top:auto;padding-top:10px}
 .plazo{margin-top:40px;font-size:15px;color:var(--gray);max-width:760px}
 
+/* pasos siguientes */
+.nextsteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:48px}
+.nextsteps .step{border-top:1px solid var(--ink);padding-top:24px;display:flex;flex-direction:column;gap:10px}
+.nextsteps .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);font-weight:500}
+.nextsteps h3{font-size:clamp(24px,2.2vw,30px);font-weight:400}
+.nextsteps .sub{color:var(--ink-2);font-size:16px}
+.nextsteps .pts{list-style:none;margin:8px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-2)}
+.nextsteps .pts li{padding-left:18px;position:relative}
+.nextsteps .pts li::before{content:"—";position:absolute;left:0;color:var(--gray)}
+@media (max-width:860px){.nextsteps{grid-template-columns:minmax(0,1fr);gap:48px}}
+
 /* precios */
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--ink)}
 .plan{padding:28px 24px 32px 0;display:flex;flex-direction:column;gap:18px;position:relative}
@@ -417,10 +428,10 @@ footer a{color:var(--ink);text-decoration:none}
           <li class="reveal"><span class="n">03</span><div><h3>Restricciones</h3><p class="sub">Lo que condiciona cada opción.</p></div><ul class="pts"><li>Terreno: código urbano, retiros, m² edificables y posibilidad de sumar lotes linderos.</li><li>Criterios de ANMAT o SENASA según el rubro: clasificación de áreas y segregación.</li><li>Condicionantes de obra: si la producción puede parar o no mientras se construye.</li></ul></li>
           <li class="reveal"><span class="n">04</span><div><h3>Alternativas</h3><p class="sub">Tres como máximo.</p></div><ul class="pts"><li>Ampliar en el mismo lugar, sumar terreno o mudarse.</li><li>Cada una en esquema de bloques y volumetría, sin plantas detalladas.</li><li>Ventajas y desventajas de cada una.</li></ul></li>
           <li class="reveal"><span class="n">05</span><div><h3>Comparación en plata y tiempo</h3><p class="sub">Para decidir antes de invertir.</p></div><ul class="pts"><li>Rango orientativo de inversión y plazo por alternativa.</li><li>Qué se puede hacer por etapas y qué riesgo tiene cada una.</li><li>Lo que cuesta elegir la alternativa equivocada.</li></ul></li>
-          <li class="reveal"><span class="n">06</span><div><h3>Recomendación y hoja de ruta</h3><p class="sub">Qué hacer y en qué orden.</p></div><ul class="pts"><li>Qué alternativa conviene y por qué.</li><li>Etapas, qué decidir primero y qué proyectos siguen: anteproyecto y proyecto ejecutivo.</li></ul></li>
+          <li class="reveal"><span class="n">06</span><div><h3>Recomendación y hoja de ruta</h3><p class="sub">Qué hacer y en qué orden.</p></div><ul class="pts"><li>Qué alternativa conviene y por qué.</li><li>Etapas, qué decidir primero y qué proyectos siguen: anteproyecto y proyecto licitatorio.</li></ul></li>
         </ol>
         <p class="also">Se entrega en una presentación ejecutiva con láminas, cuadros de superficies y esquemas de cada alternativa.</p>
-        <p class="scope-note"><strong>Alcance estratégico, antes del proyecto ejecutivo.</strong> El diagnóstico contempla superficies, previsiones para instalaciones y equipos, y continuidad operativa. La ingeniería de detalle, los cálculos de instalaciones y la documentación para licitar se resuelven en el paso 3. Calificaciones y validaciones quedan fuera del alcance. La capacidad productiva se evalúa junto con los responsables de procesos de la planta.</p>
+        <p class="scope-note"><strong>Alcance estratégico, antes del anteproyecto.</strong> El diagnóstico contempla superficies, previsiones para instalaciones y equipos, y continuidad operativa. La ingeniería de detalle, los cálculos de instalaciones y la documentación para licitar se resuelven en el proyecto licitatorio. Calificaciones y validaciones quedan fuera del alcance. La capacidad productiva se evalúa junto con los responsables de procesos de la planta.</p>
       </div>
     </div>
   </section>
@@ -437,6 +448,20 @@ footer a{color:var(--ink);text-decoration:none}
           <li class="reveal"><span class="n">4</span><h3>Plan y presentación</h3><p>Ordenamos las intervenciones y sus prioridades, considerando la continuidad operativa.</p><p class="res">Resultado: plan de crecimiento por etapas.</p></li>
         </ol>
         <p class="plazo">Para el diagnóstico de crecimiento, el plazo de 2–3 semanas se cuenta desde la visita a planta y la recepción de la documentación disponible. Los entregables se ajustan al paquete contratado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="siguientes" class="section" aria-labelledby="t-sig">
+    <div class="wrap sec-grid">
+      <div class="sec-label"><span class="label">Después del diagnóstico</span></div>
+      <div class="sec-body">
+        <h2 id="t-sig" class="reveal">Del diagnóstico a la obra licitada.</h2>
+        <div class="nextsteps">
+          <article class="step reveal"><span class="tag">Paso 2</span><h3>Anteproyecto</h3><p class="sub">Define qué se construye, a partir de la alternativa elegida en el diagnóstico.</p><ul class="pts"><li>Programa de necesidades validado con vos, con superficies por local.</li><li>Layout general con flujos separados de personal, materiales, producto y residuos.</li><li>Clasificación de áreas y esclusas, y segregación por tipo de producto.</li><li>Implantación en el terreno: accesos, circulación de camiones, estacionamiento y retiros.</li><li>Plantas, cortes, fachadas y volumetría 3D.</li><li>Estructura y servicios a nivel de criterio: sistema constructivo, sala de máquinas, energía, aire y agua.</li><li>Etapas de obra y cómo se sigue produciendo mientras se construye.</li><li>Presupuesto estimado por rubros, con un rango de error menor que el del diagnóstico.</li><li>Cronograma general.</li></ul></article>
+          <article class="step reveal"><span class="tag">Paso 3</span><h3>Proyecto licitatorio</h3><p class="sub">Define cómo se construye, con detalle suficiente para pedir precios cerrados.</p><ul class="pts"><li>Planos de arquitectura completos: plantas, cortes, vistas, detalles constructivos y planillas de locales, carpinterías y terminaciones.</li><li>Modelo BIM coordinado con estructura e instalaciones, con detección de interferencias.</li><li>Proyectos de las especialidades, hechos por ingenieros: estructura, HVAC y presurización, instalaciones sanitarias, eléctrica, gases, agua purificada y automatización.</li><li>Especificaciones técnicas de materiales y equipos, y memorias descriptivas.</li><li>Cómputo y presupuesto oficial, con planilla de cotización por rubros.</li><li>Pliego de condiciones: plazos, penalidades, garantías y forma de certificación.</li><li>Plan de obra por etapas y plan de contingencia para la planta en marcha.</li><li>Documentación de apoyo para el trámite de habilitación sanitaria.</li></ul></article>
+        </div>
+        <p class="scope-note">Cada paso se contrata por separado y podés frenar en cualquiera. Calificaciones y validaciones de equipos y sistemas quedan fuera del alcance. La habilitación la otorga el organismo correspondiente.</p>
       </div>
     </div>
   </section>
@@ -463,29 +488,30 @@ footer a{color:var(--ink);text-decoration:none}
           <article class="plan reveal">
             <span class="tag">Paso 2</span>
             <h3>Anteproyecto</h3>
-            <p class="for">Para desarrollar a nivel de anteproyecto la alternativa elegida en el diagnóstico.</p>
+            <p class="for">Define qué se construye, a partir de la alternativa elegida en el diagnóstico.</p>
             <div class="price"><span class="from">Honorarios</span><span class="amount">A cotizar</span><span class="tax">según el alcance que define el diagnóstico</span></div>
             <span class="time">Plazo según alcance</span>
             <ul>
-              <li>Desarrollo de la alternativa elegida</li>
-              <li>Modelo Revit y documentación de anteproyecto</li>
+              <li>Layout con flujos separados y clasificación de áreas</li>
+              <li>Implantación, plantas, cortes, fachadas y 3D</li>
+              <li>Presupuesto estimado por rubros y cronograma</li>
               <li>Si lo contratás dentro de los 60 días del diagnóstico, se descuenta lo que pagaste por el diagnóstico.</li>
             </ul>
             <a class="btn" href="#contacto" data-track="cta_plan_click" data-track-label="anteproyecto">Consultar <span class="arr" aria-hidden="true">→</span></a>
           </article>
           <article class="plan reveal">
             <span class="tag">Paso 3</span>
-            <h3>Proyecto ejecutivo e ingenierías</h3>
-            <p class="for">Para documentar la obra completa y licitarla con ingenieros especialistas.</p>
+            <h3>Proyecto licitatorio</h3>
+            <p class="for">Define cómo se construye, con detalle suficiente para pedir precios cerrados.</p>
             <div class="price"><span class="from">Honorarios</span><span class="amount">A cotizar</span><span class="tax">según costo estimado de obra y alcance</span></div>
             <span class="time">Plazo según alcance</span>
             <ul>
-              <li>Coordinación BIM de HVAC, agua, aire comprimido, electricidad, incendio y estructura</li>
-              <li>Planos ejecutivos, pliego de especificaciones y cómputo</li>
-              <li>Planilla de cotización y comparativo de ofertas</li>
-              <li>Las ingenierías las firman profesionales de cada especialidad.</li>
+              <li>Arquitectura completa y modelo BIM coordinado</li>
+              <li>Especialidades hechas por ingenieros</li>
+              <li>Pliego, cómputo y planilla de cotización</li>
+              <li>Plan de obra con la planta en marcha</li>
             </ul>
-            <a class="btn" href="#contacto" data-track="cta_plan_click" data-track-label="ejecutivo">Consultar <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn" href="#contacto" data-track="cta_plan_click" data-track-label="licitatorio">Consultar <span class="arr" aria-hidden="true">→</span></a>
           </article>
         </div>
 
@@ -521,10 +547,10 @@ footer a{color:var(--ink);text-decoration:none}
         <h2 id="t-faq" class="reveal">Lo que suelen preguntarnos.</h2>
         <div class="faq">
           <details><summary>¿El diagnóstico garantiza la habilitación?<span class="plus" aria-hidden="true"></span></summary><p class="answer">No. La habilitación la otorga el organismo correspondiente. El diagnóstico identifica los riesgos de observación del layout según la normativa aplicable y propone alternativas para resolverlos antes de invertir.</p></details>
-          <details><summary>¿Incluye HVAC, agua o validaciones?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico contempla necesidades de espacio y conexiones para instalaciones y equipos a nivel estratégico. La ingeniería de detalle de HVAC, agua y demás instalaciones se desarrolla en el paso 3, proyecto ejecutivo e ingenierías, con especialistas de cada disciplina. Calificaciones y validaciones quedan fuera del alcance.</p></details>
+          <details><summary>¿Incluye HVAC, agua o validaciones?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico contempla necesidades de espacio y conexiones para instalaciones y equipos a nivel estratégico. La ingeniería de detalle de HVAC, agua y demás instalaciones se desarrolla en el proyecto licitatorio, a cargo de ingenieros de cada especialidad. Calificaciones y validaciones quedan fuera del alcance.</p></details>
           <details><summary>¿Puedo contratar el diagnóstico si todavía no definí cuánto voy a ampliar?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí. Justamente el diagnóstico ayuda a definirlo: a partir de tu producción actual y esperada, evaluamos cuánta superficie y qué reorganización necesitás, y en qué etapas.</p></details>
           <details><summary>¿Qué información necesito entregar para comenzar?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Los planos existentes (si los hay), una descripción de los productos y procesos, la producción actual y la esperada, y los plazos que manejás. Si no hay planos actualizados, se resuelven con el relevamiento.</p></details>
-          <details><summary>¿Qué diferencia hay entre diagnóstico y proyecto ejecutivo?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico define qué reorganizar, dónde ampliar y en qué etapas avanzar. El anteproyecto desarrolla la alternativa elegida a nivel preliminar. El proyecto ejecutivo e ingenierías, el paso 3, documenta la obra completa para construir y licitar.</p></details>
+          <details><summary>¿Qué diferencia hay entre diagnóstico, anteproyecto y proyecto licitatorio?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico define qué reorganizar, dónde ampliar y en qué etapas avanzar. El anteproyecto define qué se construye a partir de la alternativa elegida. El proyecto licitatorio define cómo se construye, con detalle suficiente para pedir precios cerrados.</p></details>
           <details><summary>¿Trabajan fuera del AMBA?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí, trabajamos en todo el país. Fuera del AMBA, los viáticos se presupuestan aparte.</p></details>
           <details><summary>¿Firman acuerdos de confidencialidad?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí, antes de recibir planos o visitar la planta.</p></details>
         </div>
