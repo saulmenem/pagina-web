@@ -163,15 +163,15 @@ p{margin:0}
 .plazo{margin-top:40px;font-size:15px;color:var(--gray);max-width:760px}
 
 /* precios */
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--ink)}
-.plan{padding:28px 32px 32px 0;display:flex;flex-direction:column;gap:18px;position:relative}
-.plan + .plan{padding-left:32px;border-left:1px solid var(--line)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--ink)}
+.plan{padding:28px 24px 32px 0;display:flex;flex-direction:column;gap:18px;position:relative}
+.plan + .plan{padding-left:24px;border-left:1px solid var(--line)}
 .plan.featured::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--accent)}
 .plan .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500;min-height:18px}
-.plan h3{font-size:clamp(24px,2.2vw,30px);font-weight:400}
-.plan .for{color:var(--ink-2);font-size:15px;min-height:50px}
+.plan h3{font-size:clamp(22px,1.9vw,27px);font-weight:400;min-height:2.3em}
+.plan .for{color:var(--ink-2);font-size:15px;min-height:72px}
 .price .from{font-size:13px;color:var(--gray)}
-.price .amount{display:block;font-family:'Inter Tight',sans-serif;font-weight:300;font-size:clamp(32px,3vw,44px);letter-spacing:-0.03em;line-height:1.1;white-space:nowrap}
+.price .amount{display:block;font-family:'Inter Tight',sans-serif;font-weight:300;font-size:clamp(30px,2.6vw,40px);letter-spacing:-0.03em;line-height:1.1;white-space:nowrap}
 .price .tax{font-size:13px;color:var(--gray)}
 .time{font-size:14px;color:var(--ink-2)}
 .plan ul{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-2)}
@@ -258,7 +258,7 @@ footer a{color:var(--ink);text-decoration:none}
   .plan,.plan + .plan{padding:28px 0 32px;border-left:0}
   .plan + .plan{border-top:1px solid var(--line)}
   .plan.featured{order:-1}
-  .plan .for{min-height:0}
+  .plan .for,.plan h3{min-height:0}
   .index li{grid-template-columns:48px minmax(0,1fr);gap:8px 16px}
   .index li p{grid-column:2}
   .facts{grid-template-columns:minmax(0,1fr)}
@@ -413,7 +413,7 @@ footer a{color:var(--ink);text-decoration:none}
           <li class="reveal"><span class="n">04</span><h3>Estrategia de crecimiento por etapas</h3><p>Secuencia recomendada de intervenciones, prioridades y previsiones para futuras expansiones.</p></li>
         </ol>
         <p class="also">El diagnóstico de crecimiento también incluye relevamiento y presentación ejecutiva.</p>
-        <p class="scope-note"><strong>Alcance estratégico, antes del proyecto ejecutivo.</strong> El diagnóstico contempla superficies, previsiones para instalaciones y equipos, y continuidad operativa. No incluye ingeniería de detalle, cálculos de instalaciones, calificaciones, validaciones ni presupuestos ejecutivos. Esas tareas requieren un alcance adicional. La capacidad productiva se evalúa junto con los responsables de procesos de la planta.</p>
+        <p class="scope-note"><strong>Alcance estratégico, antes del proyecto ejecutivo.</strong> El diagnóstico contempla superficies, previsiones para instalaciones y equipos, y continuidad operativa. La ingeniería de detalle, los cálculos de instalaciones y la documentación para licitar se resuelven en el paso 3. Calificaciones y validaciones quedan fuera del alcance. La capacidad productiva se evalúa junto con los responsables de procesos de la planta.</p>
       </div>
     </div>
   </section>
@@ -438,10 +438,10 @@ footer a{color:var(--ink);text-decoration:none}
     <div class="wrap sec-grid">
       <div class="sec-label"><span class="label">Planes y precios</span></div>
       <div class="sec-body">
-        <h2 id="t-precios" class="reveal">Empezá por el diagnóstico.</h2>
+        <h2 id="t-precios" class="reveal">Tres pasos. Empezá por el diagnóstico.</h2>
         <div class="plans" data-track-view="plans_view">
           <article class="plan featured reveal">
-            <span class="tag">Recomendado</span>
+            <span class="tag">Paso 1 · Recomendado</span>
             <h3>Diagnóstico de crecimiento</h3>
             <p class="for">Para decidir cómo reorganizar el layout, dónde ampliar y en qué etapas avanzar.</p>
             <div class="price"><span class="from">Desde</span><span class="amount">USD 3.000</span><span class="tax">+ IVA · plantas de hasta 1.000 m²</span></div>
@@ -454,17 +454,31 @@ footer a{color:var(--ink);text-decoration:none}
             <a class="btn btn-solid" href="#contacto" data-track="cta_primary_click" data-track-label="plan_diagnostico">Planificar el crecimiento <span class="arr" aria-hidden="true">→</span></a>
           </article>
           <article class="plan reveal">
-            <span class="tag">Segundo paso</span>
+            <span class="tag">Paso 2</span>
             <h3>Anteproyecto</h3>
-            <p class="for">Para desarrollar a nivel de anteproyecto la alternativa de crecimiento elegida en el diagnóstico.</p>
+            <p class="for">Para desarrollar a nivel de anteproyecto la alternativa elegida en el diagnóstico.</p>
             <div class="price"><span class="from">Honorarios</span><span class="amount">A cotizar</span><span class="tax">según el alcance que define el diagnóstico</span></div>
             <span class="time">Plazo según alcance</span>
             <ul>
               <li>Desarrollo de la alternativa elegida</li>
               <li>Modelo Revit y documentación de anteproyecto</li>
-              <li>Si lo contratás dentro de los 60 días del diagnóstico, se descuenta lo que pagaste por el diagnóstico. No incluye proyecto ejecutivo.</li>
+              <li>Si lo contratás dentro de los 60 días del diagnóstico, se descuenta lo que pagaste por el diagnóstico.</li>
             </ul>
             <a class="btn" href="#contacto" data-track="cta_plan_click" data-track-label="anteproyecto">Consultar <span class="arr" aria-hidden="true">→</span></a>
+          </article>
+          <article class="plan reveal">
+            <span class="tag">Paso 3</span>
+            <h3>Proyecto ejecutivo e ingenierías</h3>
+            <p class="for">Para documentar la obra completa y licitarla con ingenieros especialistas.</p>
+            <div class="price"><span class="from">Honorarios</span><span class="amount">A cotizar</span><span class="tax">según costo estimado de obra y alcance</span></div>
+            <span class="time">Plazo según alcance</span>
+            <ul>
+              <li>Coordinación BIM de HVAC, agua, aire comprimido, electricidad, incendio y estructura</li>
+              <li>Planos ejecutivos, pliego de especificaciones y cómputo</li>
+              <li>Planilla de cotización y comparativo de ofertas</li>
+              <li>Las ingenierías las firman profesionales de cada especialidad.</li>
+            </ul>
+            <a class="btn" href="#contacto" data-track="cta_plan_click" data-track-label="ejecutivo">Consultar <span class="arr" aria-hidden="true">→</span></a>
           </article>
         </div>
 
@@ -500,10 +514,10 @@ footer a{color:var(--ink);text-decoration:none}
         <h2 id="t-faq" class="reveal">Lo que suelen preguntarnos.</h2>
         <div class="faq">
           <details><summary>¿El diagnóstico garantiza la habilitación?<span class="plus" aria-hidden="true"></span></summary><p class="answer">No. La habilitación la otorga el organismo correspondiente. El diagnóstico identifica los riesgos de observación del layout según la normativa aplicable y propone alternativas para resolverlos antes de invertir.</p></details>
-          <details><summary>¿Incluye HVAC, agua o validaciones?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico contempla necesidades de espacio y conexiones para instalaciones y equipos a nivel estratégico. No incluye ingeniería de detalle de HVAC, agua u otras instalaciones, cálculos, calificaciones ni validaciones. Su desarrollo y verificación requieren especialistas y un alcance contratado por separado.</p></details>
+          <details><summary>¿Incluye HVAC, agua o validaciones?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico contempla necesidades de espacio y conexiones para instalaciones y equipos a nivel estratégico. La ingeniería de detalle de HVAC, agua y demás instalaciones se desarrolla en el paso 3, proyecto ejecutivo e ingenierías, con especialistas de cada disciplina. Calificaciones y validaciones quedan fuera del alcance.</p></details>
           <details><summary>¿Puedo contratar el diagnóstico si todavía no definí cuánto voy a ampliar?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí. Justamente el diagnóstico ayuda a definirlo: a partir de tu producción actual y esperada, evaluamos cuánta superficie y qué reorganización necesitás, y en qué etapas.</p></details>
           <details><summary>¿Qué información necesito entregar para comenzar?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Los planos existentes (si los hay), una descripción de los productos y procesos, la producción actual y la esperada, y los plazos que manejás. Si no hay planos actualizados, se resuelven con el relevamiento.</p></details>
-          <details><summary>¿Qué diferencia hay entre diagnóstico y proyecto ejecutivo?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico define qué reorganizar, dónde ampliar y en qué etapas avanzar. El anteproyecto desarrolla la alternativa elegida a nivel preliminar. La documentación para construir, la ingeniería de detalle y los presupuestos ejecutivos requieren una contratación adicional.</p></details>
+          <details><summary>¿Qué diferencia hay entre diagnóstico y proyecto ejecutivo?<span class="plus" aria-hidden="true"></span></summary><p class="answer">El diagnóstico define qué reorganizar, dónde ampliar y en qué etapas avanzar. El anteproyecto desarrolla la alternativa elegida a nivel preliminar. El proyecto ejecutivo e ingenierías, el paso 3, documenta la obra completa para construir y licitar.</p></details>
           <details><summary>¿Trabajan fuera del AMBA?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí, trabajamos en todo el país. Fuera del AMBA, los viáticos se presupuestan aparte.</p></details>
           <details><summary>¿Firman acuerdos de confidencialidad?<span class="plus" aria-hidden="true"></span></summary><p class="answer">Sí, antes de recibir planos o visitar la planta.</p></details>
         </div>
