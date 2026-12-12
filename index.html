@@ -717,7 +717,9 @@ footer a{color:var(--ink);text-decoration:none}
     if (f.m2.value) extra.push('Superficie: ' + f.m2.value);
     if (f.plazo.value) extra.push('Plazo: ' + f.plazo.value);
     if (extra.length) lines.push(extra.join(' · '));
-    window.open('https://wa.me/5493804376661?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    var waUrl = 'https://wa.me/5493804376661?text=' + encodeURIComponent(lines.join('\n'));
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) { window.location.href = waUrl; }
+    else { window.open(waUrl, '_blank', 'noopener'); }
     track('form_submit', 'whatsapp');
     status.className = 'status ok';
     status.textContent = 'Listo: se abrió WhatsApp con tu consulta. Si no se abrió, escribinos al +54 380 437-6661.';
